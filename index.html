@@ -318,7 +318,7 @@
             </ol>
             <div class="callout tip">
               <span class="callout-label">提示</span>
-              小状态窗口现在已隐藏，不再显示；退出 DMS 请使用网页中的“退出 DMS”按钮，或 Mac 上的 Cmd+Q。双击 DMS.exe 如果没反应、或 Windows 弹出安全警告，见下方 FAQ 中的"Windows 已保护你的电脑"一条。
+              小状态窗口现在已隐藏，不再显示；退出 DMS 请使用网页中的“退出 DMS”按钮，或 Mac 上的 Cmd+Q。双击 DMS.exe 如果没反应、或 Windows 弹出安全警告，见 1.4 节；Mac 提示无法打开或"已损坏"，见 1.5 节。
             </div>
           </div>
 
@@ -333,6 +333,45 @@
             <div class="callout warn">
               <span class="callout-label">重要提醒</span>
               在 Mac 上，请<b>不要</b>把存储路径设置在 iCloud Drive 内部（例如已开启"桌面与文稿同步"的桌面或文稿文件夹）——iCloud 会把不常用的文件自动"云化"、从本地移走，可能导致 DMS 读不到文件。如果想要免费云备份，请改用 OneDrive 或 Dropbox 同步的文件夹（详见第 14 章）。
+            </div>
+          </div>
+
+          <div class="sub">
+            <h3>1.4 Windows 提示"已阻止"？先解除阻止</h3>
+            <p>DMS.exe 没有购买微软的商业代码签名，所以首次运行时 Windows 可能弹出"Windows 已保护你的电脑"（SmartScreen）警告，或者双击后毫无反应。程序本身是安全的，每个下载的版本只需处理一次：</p>
+            <ol class="steps">
+              <li>如果出现蓝色的"Windows 已保护你的电脑"窗口：点击 <b>"更多信息"</b>，再点击底部出现的 <b>"仍要运行"</b>。</li>
+              <li>如果双击后没有任何反应（或安全提示反复出现）：右键点击 <b>DMS.exe</b> → <b>"属性"</b>。</li>
+              <li>在"常规"选项卡最下方的"安全"区域，勾选 <b>"解除锁定"</b>。</li>
+              <li>点击 <b>"应用"</b>，再点击 <b>"确定"</b>，然后重新双击 DMS.exe。</li>
+            </ol>
+          </div>
+
+          <div class="sub">
+            <h3>1.5 Mac 无法打开 DMS？允许它运行</h3>
+            <p>DMS 不是从 Mac App Store 下载的，也没有经过 Apple 公证，所以首次打开新下载的版本时，macOS 会先阻止它——这是正常的安全措施，程序本身没有问题。每个版本只需允许一次。</p>
+            <p><b>如果提示"Apple 无法验证 DMS 是否包含恶意软件"或"来自身份不明的开发者"：</b></p>
+            <ol class="steps">
+              <li>双击 <b>DMS.app</b> 一次，出现警告时点击 <b>"完成"</b>（或"好"）——不要点"移到废纸篓"。</li>
+              <li>打开苹果菜单 → <b>"系统设置"</b>，在左侧栏点击 <b>"隐私与安全性"</b>。</li>
+              <li>向下滚动到"安全性"区域，在"已阻止使用 DMS……"这一行旁边点击 <b>"仍要打开"</b>。</li>
+              <li>输入 Mac 登录密码（或使用触控 ID）。</li>
+              <li>最后的确认窗口中再点一次 <b>"仍要打开"</b>，DMS 即可启动。</li>
+            </ol>
+            <div class="callout note">
+              <span class="callout-label">注意</span>
+              "仍要打开"按钮只有在您尝试打开过 DMS 一次之后才会出现，大约一小时后会消失。找不到时，重新双击 DMS.app、关闭警告，再回到"隐私与安全性"。较旧的 macOS（Ventura 13 及更早）也可以右键 DMS.app → "打开" → "打开"；macOS 15 Sequoia 起此方法已失效。
+            </div>
+            <p><b>如果提示"DMS 已损坏，无法打开"</b>（通过微信、浏览器或网盘收到时常见）：应用并没有损坏，只是带了"从互联网下载"的标记，"仍要打开"清除不了，需要用"终端"清除一次：</p>
+            <ol class="steps">
+              <li>确认 DMS.app 已放在"应用程序"文件夹中。</li>
+              <li>打开"终端"（"应用程序" → "实用工具" → "终端"，或按 Command-空格 后输入 Terminal）。</li>
+              <li>原样粘贴下面这一行并按回车：<br><span class="mono">xattr -cr /Applications/DMS.app</span></li>
+              <li>没有任何输出就表示成功。关闭终端，重新双击 DMS.app。</li>
+            </ol>
+            <div class="callout tip">
+              <span class="callout-label">提示</span>
+              之后 macOS 可能询问是否允许 DMS 访问"文稿"、"桌面"、"下载"文件夹或已连接的 iPhone，请点击"允许"，DMS 才能读取和保存您的文件。
             </div>
           </div>
         </div>
@@ -1359,7 +1398,7 @@
           <div class="faq-a">DMS 不是通过 Mac App Store 发布的，也没有经过 Apple 公证，所以首次打开新下载的版本时 macOS 会先阻止它，这不代表程序有问题。每个下载的版本只需处理一次：<br><br>
             <b>提示"无法验证"或"身份不明的开发者"</b>：① 先双击 DMS.app 一次，出现警告时点击"完成"（不要点"移到废纸篓"）；② 打开苹果菜单 → "系统设置" → 左侧"隐私与安全性"；③ 向下滚动到"安全性"区域，在"已阻止使用 DMS……"旁点击"仍要打开"；④ 输入 Mac 登录密码（或触控 ID），再次点击"仍要打开"即可启动。"仍要打开"按钮只有在尝试打开过一次之后才会出现，约一小时后会消失；找不到时重新双击一次再回来。较旧的 macOS（Ventura 13 及更早）也可以右键 DMS.app → "打开" → "打开"；macOS 15 Sequoia 起此方法已失效。<br><br>
             <b>提示"DMS 已损坏，无法打开"</b>（通过微信、浏览器或网盘收到时常见）：应用并没有损坏，只是带了"从互联网下载"的标记。先把 DMS.app 放进"应用程序"文件夹，打开"终端"，粘贴下面这一行并按回车：<span class="mono">xattr -cr /Applications/DMS.app</span>，没有任何输出即表示成功，然后重新双击 DMS.app。<br><br>
-            之后 macOS 如果询问是否允许 DMS 访问"文稿"、"桌面"、"下载"或已连接的 iPhone，请点击"允许"。详细步骤见 PDF 手册第 1.5 节。
+            之后 macOS 如果询问是否允许 DMS 访问"文稿"、"桌面"、"下载"或已连接的 iPhone，请点击"允许"。详细步骤见第 1.5 节。
           </div>
 
           <div class="faq-q">支持哪些文件格式？</div>
@@ -1455,7 +1494,7 @@
             </ol>
             <div class="callout tip">
               <span class="callout-label">Tip</span>
-              The small status window is now hidden and no longer shown; to quit DMS use the “Quit DMS” button in the web app, or Cmd+Q on a Mac. If double-clicking DMS.exe does nothing, or Windows shows a security warning, see the "Windows protected your PC" entry in the FAQ below.
+              The small status window is now hidden and no longer shown; to quit DMS use the “Quit DMS” button in the web app, or Cmd+Q on a Mac. If double-clicking DMS.exe does nothing or Windows shows a security warning, see section 1.4; if your Mac says DMS can't be opened or "is damaged", see section 1.5.
             </div>
           </div>
 
@@ -1470,6 +1509,45 @@
             <div class="callout warn">
               <span class="callout-label">Important</span>
               On Mac, do <b>not</b> pick a folder inside iCloud Drive (e.g. a Desktop or Documents folder with "Desktop & Documents sync" turned on) — iCloud can silently move infrequently-used files off your local disk, which can make DMS unable to read them. For free cloud backup, use a OneDrive- or Dropbox-synced folder instead (see Chapter 14).
+            </div>
+          </div>
+
+          <div class="sub">
+            <h3>1.4 Windows blocked the app? Unblock it</h3>
+            <p>DMS.exe isn't commercially code-signed by Microsoft, so the first time you run it Windows may show a "Windows protected your PC" (SmartScreen) warning, or simply do nothing when you double-click. The program itself is safe; you only need to do this once per downloaded version:</p>
+            <ol class="steps">
+              <li>If the blue "Windows protected your PC" window appears: click <b>"More info"</b>, then click <b>"Run anyway"</b> at the bottom.</li>
+              <li>If double-clicking does nothing (or the warning keeps coming back): right-click <b>DMS.exe</b> → <b>"Properties"</b>.</li>
+              <li>At the bottom of the "General" tab, under "Security", check <b>"Unblock"</b>.</li>
+              <li>Click <b>"Apply"</b>, then <b>"OK"</b>, and double-click DMS.exe again.</li>
+            </ol>
+          </div>
+
+          <div class="sub">
+            <h3>1.5 Mac won't open the app? Allow it</h3>
+            <p>DMS isn't from the Mac App Store and isn't notarized by Apple, so the first time you open a newly downloaded copy macOS blocks it — a normal safety precaution; nothing is wrong with the app. You only need to allow it once per version.</p>
+            <p><b>If macOS says "Apple could not verify DMS is free of malware" or "unidentified developer":</b></p>
+            <ol class="steps">
+              <li>Double-click <b>DMS.app</b> once. When the warning appears, click <b>"Done"</b> (or "OK") — not "Move to Trash".</li>
+              <li>Open the Apple menu → <b>"System Settings"</b>, and click <b>"Privacy &amp; Security"</b> in the sidebar.</li>
+              <li>Scroll down to the "Security" section and click <b>"Open Anyway"</b> next to "DMS was blocked…".</li>
+              <li>Enter your Mac password (or use Touch ID).</li>
+              <li>In the final confirmation, click <b>"Open Anyway"</b> again. DMS starts.</li>
+            </ol>
+            <div class="callout note">
+              <span class="callout-label">Note</span>
+              The "Open Anyway" button only appears after you've tried to open DMS once, and disappears after about an hour. If it's missing, double-click DMS.app again, dismiss the warning, and go back to Privacy &amp; Security. On older macOS (Ventura 13 and earlier) you can instead right-click DMS.app → "Open" → "Open"; that shortcut no longer works from macOS 15 Sequoia on.
+            </div>
+            <p><b>If macOS says "DMS is damaged and can't be opened"</b> (common when it arrived via WeChat, a browser or a cloud drive): the app isn't really damaged — it carries a "downloaded from the internet" mark that Open Anyway can't clear. Remove it once with Terminal:</p>
+            <ol class="steps">
+              <li>Make sure DMS.app is in your Applications folder.</li>
+              <li>Open Terminal (Applications → Utilities → Terminal, or press Command-Space and type Terminal).</li>
+              <li>Paste this line exactly and press Return:<br><span class="mono">xattr -cr /Applications/DMS.app</span></li>
+              <li>No output means it worked. Close Terminal and double-click DMS.app again.</li>
+            </ol>
+            <div class="callout tip">
+              <span class="callout-label">Tip</span>
+              macOS may later ask whether DMS can access your Documents, Desktop or Downloads folder, or a connected iPhone. Click "Allow" so DMS can read and save your files.
             </div>
           </div>
         </div>
@@ -2495,7 +2573,7 @@
           <div class="faq-a">DMS isn't distributed through the Mac App Store and isn't notarized by Apple, so the first time you open a newly downloaded copy macOS blocks it as a precaution — it doesn't mean anything is wrong with it. You only need to do this once per downloaded version:<br><br>
             <b>"Could not verify" / "unidentified developer"</b>: ① double-click DMS.app once and click "Done" on the warning (not "Move to Trash"); ② open the Apple menu → "System Settings" → "Privacy &amp; Security" in the sidebar; ③ scroll down to the "Security" section and click "Open Anyway" next to "DMS was blocked…"; ④ enter your Mac password (or Touch ID) and click "Open Anyway" again — DMS starts. The "Open Anyway" button only appears after you've tried to open the app once, and disappears after about an hour; if it's missing, double-click again and come back. On older macOS (Ventura 13 and earlier) you can instead right-click DMS.app → "Open" → "Open"; that shortcut no longer works from macOS 15 Sequoia on.<br><br>
             <b>"DMS is damaged and can't be opened"</b> (common when it arrived via WeChat, a browser or a cloud drive): the app isn't really damaged — it just carries a "downloaded from the internet" mark. Put DMS.app in your Applications folder, open Terminal, paste this line and press Return: <span class="mono">xattr -cr /Applications/DMS.app</span>. No output means it worked; double-click DMS.app again.<br><br>
-            If macOS later asks whether DMS may access your Documents, Desktop or Downloads folder, or a connected iPhone, click "Allow". Full steps are in section 1.5 of the PDF manual.
+            If macOS later asks whether DMS may access your Documents, Desktop or Downloads folder, or a connected iPhone, click "Allow". Full steps are in section 1.5.
           </div>
 
           <div class="faq-q">What file formats are supported?</div>
@@ -2592,6 +2670,7 @@
   /* Synonym groups: typing any word in a group also finds the others.
      Edit freely — one group per line, lower-case for English. */
   var SYN = [
+    ['无法打开','打不开','已阻止','阻止','已损坏','损坏','仍要打开','仍要运行','解除锁定','安全警告',"can't be opened",'blocked','damaged','open anyway','run anyway','unblock','smartscreen','gatekeeper'],
     ['交换','互传','传输','上传/下载','exchange','transfer','upload/download'],
     ['手机','iPhone','安卓','phone','mobile','android'],
     ['挑选','选择','选中','choose','select','pick'],
