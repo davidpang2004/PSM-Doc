@@ -253,7 +253,7 @@
       <p class="tb-sub">DMS 是一款运行在您自己电脑上的文档与照片管理系统。它把您硬盘上的真实文件，组织成一棵可以随意展开、搜索的文件夹树，全部通过浏览器操作，不上传到任何云端服务器。本手册假定您此前从未使用过 DMS，会从"如何安装"开始，逐步讲到每一项功能的具体点击步骤。</p>
     </div>
     <div class="tb-fields">
-      <div class="tb-field"><div class="tb-field-label disp">文档</div><div class="tb-field-value mono">用户手册 · 2026-11-23</div></div>
+      <div class="tb-field"><div class="tb-field-label disp">文档</div><div class="tb-field-value mono">用户手册 · 2026-11-28</div></div>
       <div class="tb-field"><div class="tb-field-label disp">适用对象</div><div class="tb-field-value mono">完全没用过 DMS 的新用户</div></div>
       <div class="tb-field"><div class="tb-field-label disp">支持平台</div><div class="tb-field-value mono">macOS · Windows</div></div>
       <div class="tb-field"><div class="tb-field-label disp">章节</div><div class="tb-field-value mono">01–17 + 常见问题</div></div>
@@ -264,8 +264,8 @@
       <a class="dl-btn secondary" href="https://github.com/davidpang2004/PMS-002/releases">查看全部历史版本</a>
     </div>
     <div class="dl-row">
-      <a class="dl-btn secondary" href="DMS_User_Manual-261123-CN.pdf">下载中文手册 PDF <span class="sub">DMS_User_Manual-261123-CN.pdf</span></a>
-      <a class="dl-btn secondary" href="DMS_User_Manual-261123-EN.pdf">下载英文手册 PDF <span class="sub">DMS_User_Manual-261123-EN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261128-CN.pdf">下载中文手册 PDF <span class="sub">DMS_User_Manual-261128-CN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261128-EN.pdf">下载英文手册 PDF <span class="sub">DMS_User_Manual-261128-EN.pdf</span></a>
     </div>
   </div>
 
@@ -1355,6 +1355,13 @@
             <b>方法二</b>：如果窗口已经关闭或无法点击，可以右键点击 DMS.exe → "属性" → 在"常规"选项卡最下方勾选"解除锁定"复选框 → 点击"应用" → "确定"。这样设置后以后也不会再触发 SmartScreen 警告。
           </div>
 
+          <div class="faq-q">Mac 上双击 DMS.app 提示"无法打开"、"Apple 无法验证"或"已损坏"怎么办？</div>
+          <div class="faq-a">DMS 不是通过 Mac App Store 发布的，也没有经过 Apple 公证，所以首次打开新下载的版本时 macOS 会先阻止它，这不代表程序有问题。每个下载的版本只需处理一次：<br><br>
+            <b>提示"无法验证"或"身份不明的开发者"</b>：① 先双击 DMS.app 一次，出现警告时点击"完成"（不要点"移到废纸篓"）；② 打开苹果菜单 → "系统设置" → 左侧"隐私与安全性"；③ 向下滚动到"安全性"区域，在"已阻止使用 DMS……"旁点击"仍要打开"；④ 输入 Mac 登录密码（或触控 ID），再次点击"仍要打开"即可启动。"仍要打开"按钮只有在尝试打开过一次之后才会出现，约一小时后会消失；找不到时重新双击一次再回来。较旧的 macOS（Ventura 13 及更早）也可以右键 DMS.app → "打开" → "打开"；macOS 15 Sequoia 起此方法已失效。<br><br>
+            <b>提示"DMS 已损坏，无法打开"</b>（通过微信、浏览器或网盘收到时常见）：应用并没有损坏，只是带了"从互联网下载"的标记。先把 DMS.app 放进"应用程序"文件夹，打开"终端"，粘贴下面这一行并按回车：<span class="mono">xattr -cr /Applications/DMS.app</span>，没有任何输出即表示成功，然后重新双击 DMS.app。<br><br>
+            之后 macOS 如果询问是否允许 DMS 访问"文稿"、"桌面"、"下载"或已连接的 iPhone，请点击"允许"。详细步骤见 PDF 手册第 1.5 节。
+          </div>
+
           <div class="faq-q">支持哪些文件格式？</div>
           <div class="faq-a">支持 PDF、JPG、JPEG、PNG、HEIC、TIFF、GIF、WEBP、BMP（图片格式），以及 TXT、CSV 等文本文件。原则上任何格式的文件都可以上传并保存，但页面内直接预览功能仅支持以上列出的格式，其他格式可以下载后用对应软件打开。</div>
 
@@ -1365,7 +1372,7 @@
 
       <footer>
         <span>DMS.app — 用户手册</span>
-        <span>面向零基础新用户编写，根据当前版本整理 · 2026-11-23</span>
+        <span>面向零基础新用户编写，根据当前版本整理 · 2026-11-28</span>
       </footer>
 
     </main>
@@ -1383,7 +1390,7 @@
       <p class="tb-sub">DMS is a document and photo management system that runs on your own computer. It organizes the real files on your hard drive into a folder tree you can browse and search, all through your web browser — nothing is uploaded to any cloud server. This manual assumes you have never used DMS before: it starts with "how do I install it" and walks through the exact clicks for every feature.</p>
     </div>
     <div class="tb-fields">
-      <div class="tb-field"><div class="tb-field-label disp">Document</div><div class="tb-field-value mono">User Manual — rev. 2026-11-23</div></div>
+      <div class="tb-field"><div class="tb-field-label disp">Document</div><div class="tb-field-value mono">User Manual — rev. 2026-11-28</div></div>
       <div class="tb-field"><div class="tb-field-label disp">Audience</div><div class="tb-field-value mono">First-time DMS users</div></div>
       <div class="tb-field"><div class="tb-field-label disp">Platforms</div><div class="tb-field-value mono">macOS · Windows</div></div>
       <div class="tb-field"><div class="tb-field-label disp">Chapters</div><div class="tb-field-value mono">01–17 + FAQ</div></div>
@@ -1394,8 +1401,8 @@
       <a class="dl-btn secondary" href="https://github.com/davidpang2004/PMS-002/releases">See all past releases</a>
     </div>
     <div class="dl-row">
-      <a class="dl-btn secondary" href="DMS_User_Manual-261123-CN.pdf">Download Manual PDF (Chinese) <span class="sub">DMS_User_Manual-261123-CN.pdf</span></a>
-      <a class="dl-btn secondary" href="DMS_User_Manual-261123-EN.pdf">Download Manual PDF (English) <span class="sub">DMS_User_Manual-261123-EN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261128-CN.pdf">Download Manual PDF (Chinese) <span class="sub">DMS_User_Manual-261128-CN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261128-EN.pdf">Download Manual PDF (English) <span class="sub">DMS_User_Manual-261128-EN.pdf</span></a>
     </div>
   </div>
 
@@ -2484,6 +2491,13 @@
             <b>Option 2</b>: if that window is already closed or unresponsive, right-click DMS.exe → "Properties" → check the "Unblock" checkbox near the bottom of the "General" tab → click "Apply" → "OK". This permanently clears the warning for that file going forward.
           </div>
 
+          <div class="faq-q">My Mac says DMS.app "can't be opened", "Apple could not verify" it, or that it "is damaged" — what now?</div>
+          <div class="faq-a">DMS isn't distributed through the Mac App Store and isn't notarized by Apple, so the first time you open a newly downloaded copy macOS blocks it as a precaution — it doesn't mean anything is wrong with it. You only need to do this once per downloaded version:<br><br>
+            <b>"Could not verify" / "unidentified developer"</b>: ① double-click DMS.app once and click "Done" on the warning (not "Move to Trash"); ② open the Apple menu → "System Settings" → "Privacy &amp; Security" in the sidebar; ③ scroll down to the "Security" section and click "Open Anyway" next to "DMS was blocked…"; ④ enter your Mac password (or Touch ID) and click "Open Anyway" again — DMS starts. The "Open Anyway" button only appears after you've tried to open the app once, and disappears after about an hour; if it's missing, double-click again and come back. On older macOS (Ventura 13 and earlier) you can instead right-click DMS.app → "Open" → "Open"; that shortcut no longer works from macOS 15 Sequoia on.<br><br>
+            <b>"DMS is damaged and can't be opened"</b> (common when it arrived via WeChat, a browser or a cloud drive): the app isn't really damaged — it just carries a "downloaded from the internet" mark. Put DMS.app in your Applications folder, open Terminal, paste this line and press Return: <span class="mono">xattr -cr /Applications/DMS.app</span>. No output means it worked; double-click DMS.app again.<br><br>
+            If macOS later asks whether DMS may access your Documents, Desktop or Downloads folder, or a connected iPhone, click "Allow". Full steps are in section 1.5 of the PDF manual.
+          </div>
+
           <div class="faq-q">What file formats are supported?</div>
           <div class="faq-a">PDF, JPG, JPEG, PNG, HEIC, TIFF, GIF, WEBP, and BMP for images, plus text formats like TXT and CSV. In principle any file type can be uploaded and stored, but in-browser preview is limited to the formats listed above — anything else can still be downloaded and opened with the matching application.</div>
 
@@ -2494,7 +2508,7 @@
 
       <footer>
         <span>DMS.app — User Manual</span>
-        <span>Written for first-time users, compiled against the current release · rev. 2026-11-23</span>
+        <span>Written for first-time users, compiled against the current release · rev. 2026-11-28</span>
       </footer>
 
     </main>
