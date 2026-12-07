@@ -264,8 +264,8 @@
       <a class="dl-btn secondary" href="https://github.com/davidpang2004/PMS-002/releases">查看全部历史版本</a>
     </div>
     <div class="dl-row">
-      <a class="dl-btn secondary" href="DMS_User_Manual-261201-CN.pdf">下载中文手册 PDF <span class="sub">DMS_User_Manual-261201-CN.pdf</span></a>
-      <a class="dl-btn secondary" href="DMS_User_Manual-261201-EN.pdf">下载英文手册 PDF <span class="sub">DMS_User_Manual-261201-EN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261206-CN.pdf">下载中文手册 PDF <span class="sub">DMS_User_Manual-261206-CN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261206-EN.pdf">下载英文手册 PDF <span class="sub">DMS_User_Manual-261206-EN.pdf</span></a>
     </div>
   </div>
 
@@ -879,6 +879,7 @@
             </ol>
             <p>搜索范围包括文件名、OCR 识别出的全文，以及您为文档添加的所有元数据字段（见第 7 章）。系统还会自动标记出可能不可靠的乱码 OCR 结果，避免它们干扰搜索。</p>
             <p>输入多个词（用空格分隔）时，搜索框旁的"多词匹配"决定它们怎么组合：<b>任一包含 (OR)</b>（默认，包含其中任意一个词就算匹配，并按包含的词数排序——包含全部词的排在最前面，每条结果右侧显示“2/3”这样的标记，表示包含了几个词；同时输入"发票 收据 账单"这类近义词时很好用）、<b>全部包含 (AND)</b>（必须同时包含每一个词才算匹配，结果同样排序）、<b>整句匹配</b>（不拆分成单独的词，把输入框里的全部内容当一句话原样精确匹配，适合确定就要找某一句原文的时候）。</p>
+            <p>勾选搜索框下方的 <b>"搜索文档内文字（照片自动 OCR）"</b> 后，搜索也会查找 PDF、Word 和照片里的文字（例如拍下的产品说明书）。范围内还没读过文字的文档会先自动读取一次并保存，结果卡片会显示命中位置前后的原文并高亮关键词。照片识别需要 OCR 软件，见 6.5 节。</p>
           </div>
 
           <div class="sub">
@@ -893,6 +894,36 @@
               <li><b>范围节点</b>：启用“限定范围至所选节点”，只在当前文件夹及其子文件夹中搜索。</li>
               <li><b>元数据</b>：输入参数名称和 / 或值，查找具有匹配元数据的文档（例如：压力 = 3000 psi）。</li>
             </ul>
+          </div>
+
+          <div class="sub">
+            <h3>6.5 安装 OCR 文字识别软件（Mac / Windows）</h3>
+            <p>有文字层的 PDF 和 Word 文件不需要 OCR，只有照片、扫描件和扫描版 PDF 需要。当 DMS 显示“未安装 OCR”时，点提示旁的 <b>"如何安装 OCR 软件（Mac / Windows 分步说明）"</b>，会在新窗口打开与本节相同的说明（离线也能打开）。</p>
+            <div class="callout tip">
+              <span class="callout-label">Mac 通常不用装</span>
+              DMS 在 Mac 上自带 macOS 内置的文字识别（与“照片”App 的“实况文本”相同，需 macOS 11 或更新版本），中英文都能识别，红底白字、手机截图也能读出。只有 DMS 提示“未安装 OCR”，或想要备用识别引擎时，才需要安装下面的 Tesseract。
+            </div>
+            <p><b>Mac：</b></p>
+            <ol class="steps">
+              <li>打开“终端”：按 <b>Command + 空格</b>，输入“终端”或 Terminal，按回车。</li>
+              <li>输入 <code>brew --version</code> 并按回车。显示版本号（如 Homebrew 4.x）就跳到第 4 步；显示 <code>command not found</code> 则继续第 3 步。</li>
+              <li>安装 Homebrew：打开 <a href="https://brew.sh/zh-cn/" target="_blank" rel="noopener">brew.sh</a>，复制首页的安装命令，粘贴到终端并按回车。要求输入密码时输入登录 Mac 的密码（输入时屏幕上不显示字符，这是正常的）。结束时按终端列出的 “Next steps” 逐行运行那两三条命令，然后关闭终端，重新打开一个。</li>
+              <li>运行 <code>brew install tesseract tesseract-lang</code>，安装 Tesseract 及中文等语言包。如果报错，先运行 <code>brew update</code> 再重试。</li>
+              <li>运行 <code>tesseract --version</code> 应显示 tesseract 5.x；运行 <code>tesseract --list-langs</code> 应能看到 chi_sim 和 chi_tra。</li>
+              <li>点 DMS 右上角红色的 <b>"退出 DMS"</b>，再重新打开 DMS。DMS 只在启动时查找 OCR 软件。</li>
+            </ol>
+            <p><b>Windows：</b></p>
+            <ol class="steps">
+              <li>打开 <a href="https://github.com/UB-Mannheim/tesseract/wiki" target="_blank" rel="noopener">github.com/UB-Mannheim/tesseract/wiki</a>，下载最新的 64 位安装程序（文件名类似 <code>tesseract-ocr-w64-setup-5.x.x.exe</code>）。</li>
+              <li>双击运行。如果出现“Windows 已保护你的电脑”，点 <b>"更多信息"</b> → <b>"仍要运行"</b>；询问是否允许更改设备时点 <b>"是"</b>。</li>
+              <li>一路点 <b>Next</b>。到 <b>“Choose Components”</b> 页面时，展开 <b>“Additional language data (download)”</b>，勾选 <b>Chinese - Simplified</b> 和 <b>Chinese - Traditional</b>（不勾选则只能识别英文）。</li>
+              <li>安装位置保持默认的 <code>C:\Program Files\Tesseract-OCR</code>（DMS 会自动在这里找到它，不需要设置 PATH），点 <b>Install</b>，完成后点 <b>Finish</b>。</li>
+              <li>点 DMS 右上角红色的 <b>"退出 DMS"</b>，再重新打开 DMS。</li>
+            </ol>
+            <div class="callout note">
+              <span class="callout-label">确认是否成功</span>
+              在左侧“搜索”中勾选“搜索文档内文字（照片自动 OCR）”，红色的“未安装 OCR”提示应消失；或打开一张有文字的照片，点 <b>"提取文字 (OCR)"</b>。把扫描版 PDF 转成图片的组件已内置在 DMS 中，无需另外安装。
+            </div>
           </div>
         </div>
       </section>
@@ -1455,8 +1486,8 @@
       <a class="dl-btn secondary" href="https://github.com/davidpang2004/PMS-002/releases">See all past releases</a>
     </div>
     <div class="dl-row">
-      <a class="dl-btn secondary" href="DMS_User_Manual-261201-CN.pdf">Download Manual PDF (Chinese) <span class="sub">DMS_User_Manual-261201-CN.pdf</span></a>
-      <a class="dl-btn secondary" href="DMS_User_Manual-261201-EN.pdf">Download Manual PDF (English) <span class="sub">DMS_User_Manual-261201-EN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261206-CN.pdf">Download Manual PDF (Chinese) <span class="sub">DMS_User_Manual-261206-CN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261206-EN.pdf">Download Manual PDF (English) <span class="sub">DMS_User_Manual-261206-EN.pdf</span></a>
     </div>
   </div>
 
@@ -2069,6 +2100,7 @@
             </ol>
             <p>Search covers filenames, the full text from OCR, and every metadata field you've added to a document (Chapter 7). DMS also flags likely-unreliable garbled OCR output so it doesn't pollute your search results.</p>
             <p>When you type more than one word, the "Multi-word match" control next to the search box decides how they combine: <b>Any word (OR)</b> (the default — matches if it contains at least one word, and results are ranked by how many of the words they contain, with documents containing all of them first; each result shows a badge like “2/3”; handy when you're not sure which of several related terms a document uses, like "invoice receipt bill"), <b>All words (AND)</b> (a document must contain every word you typed; results are ranked too), or <b>Whole sentence</b> (skips splitting into words and matches the entire box's contents verbatim as one exact phrase — useful when you know exactly which line you're looking for).</p>
+            <p>Tick <b>"Search text inside documents (OCR for photos)"</b> under the search box and the search also looks inside PDFs, Word files and photos (e.g. a photo of a product instruction sheet). Documents in scope whose text hasn't been read yet are read once first and the text is saved; result cards show the text around the match with the keyword highlighted. Reading photos needs OCR software — see 6.5.</p>
           </div>
 
           <div class="sub">
@@ -2083,6 +2115,36 @@
               <li><b>Scope</b>: enable “Scope to selected node” to search only within the selected folder and its sub-folders.</li>
               <li><b>Metadata</b>: enter a parameter name and/or value to find documents with matching metadata (e.g. Pressure = 3000 psi).</li>
             </ul>
+          </div>
+
+          <div class="sub">
+            <h3>6.5 Installing the OCR software (Mac / Windows)</h3>
+            <p>PDFs with a text layer and Word files don't need OCR — only photos, scans and scanned PDFs do. When DMS says OCR isn't installed, click <b>"How to install the OCR software (step-by-step, Mac / Windows)"</b> next to the message: it opens the same guide as this section in a new window (it works offline too).</p>
+            <div class="callout tip">
+              <span class="callout-label">A Mac usually needs nothing</span>
+              On a Mac, DMS uses macOS's built-in text recognition (the same engine as Live Text in Photos, macOS 11 or later). It reads Chinese and English, including white-on-colour text and phone screenshots. Install Tesseract below only if DMS says OCR isn't installed, or if you want a backup engine.
+            </div>
+            <p><b>Mac:</b></p>
+            <ol class="steps">
+              <li>Open Terminal: press <b>Command + Space</b>, type Terminal, press Return.</li>
+              <li>Type <code>brew --version</code> and press Return. If it shows a version (e.g. Homebrew 4.x), skip to step 4; if it says <code>command not found</code>, continue with step 3.</li>
+              <li>Install Homebrew: go to <a href="https://brew.sh/" target="_blank" rel="noopener">brew.sh</a>, copy the install command on its home page, paste it into Terminal and press Return. When asked for a password, type your Mac login password (nothing appears while you type — that's normal). At the end, run each of the two or three commands Terminal lists under “Next steps”, then close Terminal and open a new window.</li>
+              <li>Run <code>brew install tesseract tesseract-lang</code> to install Tesseract and its language packs, including Chinese. If it reports an error, run <code>brew update</code> and try again.</li>
+              <li><code>tesseract --version</code> should show tesseract 5.x, and <code>tesseract --list-langs</code> should include chi_sim and chi_tra.</li>
+              <li>Click the red <b>"Quit DMS"</b> button at the top right, then reopen DMS. DMS looks for the OCR software when it starts.</li>
+            </ol>
+            <p><b>Windows:</b></p>
+            <ol class="steps">
+              <li>Go to <a href="https://github.com/UB-Mannheim/tesseract/wiki" target="_blank" rel="noopener">github.com/UB-Mannheim/tesseract/wiki</a> and download the latest 64-bit installer (named like <code>tesseract-ocr-w64-setup-5.x.x.exe</code>).</li>
+              <li>Double-click it. If “Windows protected your PC” appears, click <b>More info</b> → <b>Run anyway</b>; if asked whether to allow changes, click <b>Yes</b>.</li>
+              <li>Click <b>Next</b> until the <b>“Choose Components”</b> page. Expand <b>“Additional language data (download)”</b> and tick <b>Chinese - Simplified</b> and <b>Chinese - Traditional</b> (without them only English is recognized).</li>
+              <li>Keep the default install folder <code>C:\Program Files\Tesseract-OCR</code> (DMS finds it there automatically — no PATH setup needed), click <b>Install</b>, then <b>Finish</b>.</li>
+              <li>Click the red <b>"Quit DMS"</b> button at the top right, then reopen DMS.</li>
+            </ol>
+            <div class="callout note">
+              <span class="callout-label">Check it worked</span>
+              In the left Search tab, tick “Search text inside documents (OCR for photos)” — the red “OCR isn't installed” note should be gone; or open a photo with text and click <b>"Extract text (OCR)"</b>. The component that turns scanned PDF pages into images is built into DMS — nothing else to install.
+            </div>
           </div>
         </div>
       </section>
@@ -2735,7 +2797,9 @@
     ['打印','print','printing'],
     ['扫描','scan','scanner'],
     ['条码','条形码','二维码','barcode','qr','qr code','qrcode'],
-    ['文字识别','识别文字','ocr','text recognition'],
+    ['文字识别','识别文字','ocr','text recognition','tesseract','实况文本','live text'],
+    ['安装','装软件','下载安装','install','installation','setup','homebrew','brew'],
+    ['照片文字','图片文字','照片里的字','text in photos','text inside documents','文档内文字'],
     ['翻译','译文','translate','translation','language','语言'],
     ['短信','发短信','text it','sms','phone link','手机连接','text message'],
     ['防火墙','firewall','windows','专用网络','private network','连不上','打不开','无法连接','server not found','can\'t connect'],
