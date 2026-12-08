@@ -1098,11 +1098,21 @@
             <h3>9.6 按文件夹参数筛选（只画某一类子文件夹）</h3>
             <p>如果一个文件夹下有很多子文件夹（比如"理财"下有十几个账户），而您只想画其中一类（比如只看退休账户），可以先给文件夹打上"文件夹参数"，再在趋势图里按它筛选。</p>
             <ol class="steps">
-              <li>选中要标记的文件夹，点击文件夹名右侧的编辑（铅笔）按钮，在 <b>"文件夹参数"</b> 一栏点击 <b>"添加文件夹参数"</b>，填写参数名和值，例如"类型 = 退休账户"或"Owner = Joint"，可以添加多组。保存后，参数以小标签的形式显示在文件夹名下方。</li>
+              <li>选中要标记的文件夹，点击文件夹名右侧的编辑（铅笔）按钮，在 <b>"文件夹参数"</b> 一栏点击 <b>"添加文件夹参数"</b>，填写参数名和值，例如"类型 = 退休账户"或"Owner = Joint"，可以添加多组。参数名和值的输入框都带下拉列表，列出其他文件夹已用过的名称和值，直接选取即可，不必重复输入，也避免拼写不一致；也可以输入新的。保存后，参数以小标签的形式显示在文件夹名下方。</li>
               <li>文件夹参数会被子文件夹继承：给账户文件夹设置"类型 = 退休账户"后，它下面"2025""2026"等年份子文件夹里的月结单也都算作退休账户；子文件夹自己设置了同名参数时，以子文件夹自己的为准。</li>
               <li>回到上层文件夹（比如"理财"），打开 <b>"趋势图"</b>，勾选"包含子文件夹"，在 <b>"文件夹筛选"</b> 中选择参数名，再选择具体的值（或"任意值"）。图表只绘制所在文件夹符合条件的文档，窗口标题旁会显示当前的筛选条件。</li>
             </ol>
             <p>筛选对"文档""子文件夹最新值""单个账户"三种分组方式都有效；在"子文件夹最新值"模式下，不符合条件的子文件夹会列在"已排除"中。参数名和值都不区分大小写；选择"（不筛选）"即恢复显示全部文档。</p>
+          </div>
+
+          <div class="sub">
+            <h3>9.7 计算 IRS 最低提款额（RMD）</h3>
+            <p>"子文件夹最新值"柱状图下方有一个 <b>"IRS 最低提款额（RMD）"</b> 面板，适合退休账户。例如用文件夹筛选选出带"Minimum Withdraw"参数的账户文件夹，每根柱子就是一个账户的最新余额。</p>
+            <ol class="steps">
+              <li>点击 <b>"计算 RMD"</b>，输入您在今年 12 月 31 日时的年龄（DMS 会记住，下次不必重填）。</li>
+              <li>DMS 按 IRS 统一寿命表（Pub. 590-B 表 III）查出该年龄的分配期，用每个账户的余额除以它，列出每个账户的 RMD 和合计。</li>
+            </ol>
+            <p>IRS 规定用上一年 12 月 31 日的余额计算；余额日期不是这一天的会以橙色标出，结果只是估算。1951–1959 年出生者从 73 岁开始提取，1960 年及以后出生者从 75 岁开始。唯一受益人是比您小 10 岁以上的配偶、或继承来的账户适用其他表格；Roth IRA 在所有人在世时不需要提取。本功能不构成税务建议。</p>
           </div>
         </div>
       </section>
@@ -2330,11 +2340,21 @@
             <h3>9.6 Filtering by folder parameters (chart only one kind of subfolder)</h3>
             <p>If a folder holds many subfolders (say, a dozen accounts under "Finance") and you only want to chart one kind of them (say, only retirement accounts), tag those folders with a "folder parameter" first, then filter the chart by it.</p>
             <ol class="steps">
-              <li>Select the folder to tag, click the Edit (pencil) button beside its name, and under <b>"Folder parameters"</b> click <b>"Add folder parameter"</b>. Enter a name and value, such as "Type = Retirement" or "Owner = Joint" — add as many as you like. They then show as small tags under the folder name.</li>
+              <li>Select the folder to tag, click the Edit (pencil) button beside its name, and under <b>"Folder parameters"</b> click <b>"Add folder parameter"</b>. Enter a name and value, such as "Type = Retirement" or "Owner = Joint" — add as many as you like. Both boxes have a pull-down list of the names and values already used on other folders, so you can pick one instead of retyping it (and avoid spelling mismatches) — or type a new one. They then show as small tags under the folder name.</li>
               <li>Folder parameters are inherited by subfolders: set "Type = Retirement" on an account folder and the statements in its "2025", "2026" year subfolders count as retirement too. If a subfolder sets the same parameter itself, its own value wins.</li>
               <li>Go back to the parent folder (e.g. "Finance"), open <b>"Plot"</b>, tick "Include subfolders", then choose a parameter name in <b>"Folder filter"</b> and a value next to it (or "(any value)"). Only documents whose folder matches are plotted, and the current filter is shown next to the window title.</li>
             </ol>
             <p>The filter works with all three Group by modes — Document, Subfolder latest value and Individual account; in Subfolder latest value mode, non-matching subfolders are listed as excluded. Names and values are not case-sensitive; choose "(none)" to show every document again.</p>
+          </div>
+
+          <div class="sub">
+            <h3>9.7 Calculating the IRS required minimum distribution (RMD)</h3>
+            <p>Below the Subfolder latest value bar chart is an <b>"IRS required minimum distribution (RMD)"</b> panel, meant for retirement accounts. For example, use the Folder filter to pick the account folders tagged with a "Minimum Withdraw" parameter, so each bar is one account's latest balance.</p>
+            <ol class="steps">
+              <li>Click <b>"Calculate RMD"</b> and enter your age on Dec 31 of this year (DMS remembers it for next time).</li>
+              <li>DMS looks up that age's distribution period in the IRS Uniform Lifetime Table (Pub. 590-B, Table III), divides each account's balance by it, and lists each account's RMD plus the total.</li>
+            </ol>
+            <p>The IRS uses each balance as of Dec 31 of the prior year; balance dates that aren't that day are shown in orange, so those results are estimates. RMDs start at 73 if born 1951–1959, or 75 if born 1960 or later. Different tables apply if your sole beneficiary is a spouse more than 10 years younger, or for inherited accounts; Roth IRAs have no RMD during the owner's lifetime. This is not tax advice.</p>
           </div>
         </div>
       </section>
@@ -2784,6 +2804,7 @@
   /* Synonym groups: typing any word in a group also finds the others.
      Edit freely — one group per line, lower-case for English. */
   var SYN = [
+    ['RMD','最低提款','最低提取','提款','minimum withdraw','minimum withdrawal','required minimum distribution','withdrawal','IRA','401k'],
     ['文件夹参数','文件夹筛选','筛选','过滤','folder parameter','folder filter','filter','tag'],
     ['无法打开','打不开','已阻止','阻止','已损坏','损坏','仍要打开','仍要运行','解除锁定','安全警告',"can't be opened",'blocked','damaged','open anyway','run anyway','unblock','smartscreen','gatekeeper'],
     ['交换','互传','传输','上传/下载','exchange','transfer','upload/download'],
