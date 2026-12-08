@@ -264,8 +264,8 @@
       <a class="dl-btn secondary" href="https://github.com/davidpang2004/PMS-002/releases">查看全部历史版本</a>
     </div>
     <div class="dl-row">
-      <a class="dl-btn secondary" href="DMS_User_Manual-261206-CN.pdf">下载中文手册 PDF <span class="sub">DMS_User_Manual-261206-CN.pdf</span></a>
-      <a class="dl-btn secondary" href="DMS_User_Manual-261206-EN.pdf">下载英文手册 PDF <span class="sub">DMS_User_Manual-261206-EN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261208-CN.pdf">下载中文手册 PDF <span class="sub">DMS_User_Manual-261208-CN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261208-EN.pdf">下载英文手册 PDF <span class="sub">DMS_User_Manual-261208-EN.pdf</span></a>
     </div>
   </div>
 
@@ -1093,6 +1093,17 @@
             <p>如果已按第 8 章配置好 AI 服务，可以点击开启 AI 点评，对趋势方向、大致变化速率，以及任何值得关注的异常值给出一段简明分析。</p>
             <p>举例来说：在"健康年检"文件夹中选择参数"胆固醇"，即可一键生成走势图并让 AI 给出分析建议；同样的思路也适用于任何需要按时间反复记录、观察数值的场景，比如"设备年检"文件夹里的各项检测参数。</p>
           </div>
+
+          <div class="sub">
+            <h3>9.6 按文件夹参数筛选（只画某一类子文件夹）</h3>
+            <p>如果一个文件夹下有很多子文件夹（比如"理财"下有十几个账户），而您只想画其中一类（比如只看退休账户），可以先给文件夹打上"文件夹参数"，再在趋势图里按它筛选。</p>
+            <ol class="steps">
+              <li>选中要标记的文件夹，点击文件夹名右侧的编辑（铅笔）按钮，在 <b>"文件夹参数"</b> 一栏点击 <b>"添加文件夹参数"</b>，填写参数名和值，例如"类型 = 退休账户"或"Owner = Joint"，可以添加多组。保存后，参数以小标签的形式显示在文件夹名下方。</li>
+              <li>文件夹参数会被子文件夹继承：给账户文件夹设置"类型 = 退休账户"后，它下面"2025""2026"等年份子文件夹里的月结单也都算作退休账户；子文件夹自己设置了同名参数时，以子文件夹自己的为准。</li>
+              <li>回到上层文件夹（比如"理财"），打开 <b>"趋势图"</b>，勾选"包含子文件夹"，在 <b>"文件夹筛选"</b> 中选择参数名，再选择具体的值（或"任意值"）。图表只绘制所在文件夹符合条件的文档，窗口标题旁会显示当前的筛选条件。</li>
+            </ol>
+            <p>筛选对"文档""子文件夹最新值""单个账户"三种分组方式都有效；在"子文件夹最新值"模式下，不符合条件的子文件夹会列在"已排除"中。参数名和值都不区分大小写；选择"（不筛选）"即恢复显示全部文档。</p>
+          </div>
         </div>
       </section>
 
@@ -1486,8 +1497,8 @@
       <a class="dl-btn secondary" href="https://github.com/davidpang2004/PMS-002/releases">See all past releases</a>
     </div>
     <div class="dl-row">
-      <a class="dl-btn secondary" href="DMS_User_Manual-261206-CN.pdf">Download Manual PDF (Chinese) <span class="sub">DMS_User_Manual-261206-CN.pdf</span></a>
-      <a class="dl-btn secondary" href="DMS_User_Manual-261206-EN.pdf">Download Manual PDF (English) <span class="sub">DMS_User_Manual-261206-EN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261208-CN.pdf">Download Manual PDF (Chinese) <span class="sub">DMS_User_Manual-261208-CN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261208-EN.pdf">Download Manual PDF (English) <span class="sub">DMS_User_Manual-261208-EN.pdf</span></a>
     </div>
   </div>
 
@@ -2314,6 +2325,17 @@
             <p>If AI is already configured (Chapter 8), click to enable an AI read on the trend's direction, its approximate rate of change, and any outliers worth a second look.</p>
             <p>For example, picking "Cholesterol" as the parameter inside a "Health Checkups" folder generates a trend chart and AI-written advice in one go; the same approach works for anything else you track over time and re-record periodically — say, the inspection parameters inside an "Equipment Annual Inspection" folder.</p>
           </div>
+
+          <div class="sub">
+            <h3>9.6 Filtering by folder parameters (chart only one kind of subfolder)</h3>
+            <p>If a folder holds many subfolders (say, a dozen accounts under "Finance") and you only want to chart one kind of them (say, only retirement accounts), tag those folders with a "folder parameter" first, then filter the chart by it.</p>
+            <ol class="steps">
+              <li>Select the folder to tag, click the Edit (pencil) button beside its name, and under <b>"Folder parameters"</b> click <b>"Add folder parameter"</b>. Enter a name and value, such as "Type = Retirement" or "Owner = Joint" — add as many as you like. They then show as small tags under the folder name.</li>
+              <li>Folder parameters are inherited by subfolders: set "Type = Retirement" on an account folder and the statements in its "2025", "2026" year subfolders count as retirement too. If a subfolder sets the same parameter itself, its own value wins.</li>
+              <li>Go back to the parent folder (e.g. "Finance"), open <b>"Plot"</b>, tick "Include subfolders", then choose a parameter name in <b>"Folder filter"</b> and a value next to it (or "(any value)"). Only documents whose folder matches are plotted, and the current filter is shown next to the window title.</li>
+            </ol>
+            <p>The filter works with all three Group by modes — Document, Subfolder latest value and Individual account; in Subfolder latest value mode, non-matching subfolders are listed as excluded. Names and values are not case-sensitive; choose "(none)" to show every document again.</p>
+          </div>
         </div>
       </section>
 
@@ -2762,6 +2784,7 @@
   /* Synonym groups: typing any word in a group also finds the others.
      Edit freely — one group per line, lower-case for English. */
   var SYN = [
+    ['文件夹参数','文件夹筛选','筛选','过滤','folder parameter','folder filter','filter','tag'],
     ['无法打开','打不开','已阻止','阻止','已损坏','损坏','仍要打开','仍要运行','解除锁定','安全警告',"can't be opened",'blocked','damaged','open anyway','run anyway','unblock','smartscreen','gatekeeper'],
     ['交换','互传','传输','上传/下载','exchange','transfer','upload/download'],
     ['手机','iPhone','安卓','phone','mobile','android'],
