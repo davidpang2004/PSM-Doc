@@ -253,7 +253,7 @@
       <p class="tb-sub">DMS 是一款运行在您自己电脑上的文档与照片管理系统。它把您硬盘上的真实文件，组织成一棵可以随意展开、搜索的文件夹树，全部通过浏览器操作，不上传到任何云端服务器。本手册假定您此前从未使用过 DMS，会从"如何安装"开始，逐步讲到每一项功能的具体点击步骤。</p>
     </div>
     <div class="tb-fields">
-      <div class="tb-field"><div class="tb-field-label disp">文档</div><div class="tb-field-value mono">用户手册 · 2026-11-28</div></div>
+      <div class="tb-field"><div class="tb-field-label disp">文档</div><div class="tb-field-value mono">用户手册 · 2026-12-09</div></div>
       <div class="tb-field"><div class="tb-field-label disp">适用对象</div><div class="tb-field-value mono">完全没用过 DMS 的新用户</div></div>
       <div class="tb-field"><div class="tb-field-label disp">支持平台</div><div class="tb-field-value mono">macOS · Windows</div></div>
       <div class="tb-field"><div class="tb-field-label disp">章节</div><div class="tb-field-value mono">01–17 + 常见问题</div></div>
@@ -264,8 +264,8 @@
       <a class="dl-btn secondary" href="https://github.com/davidpang2004/PMS-002/releases">查看全部历史版本</a>
     </div>
     <div class="dl-row">
-      <a class="dl-btn secondary" href="DMS_User_Manual-261208-CN.pdf">下载中文手册 PDF <span class="sub">DMS_User_Manual-261208-CN.pdf</span></a>
-      <a class="dl-btn secondary" href="DMS_User_Manual-261208-EN.pdf">下载英文手册 PDF <span class="sub">DMS_User_Manual-261208-EN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261209-CN.pdf">下载中文手册 PDF <span class="sub">DMS_User_Manual-261209-CN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261209-EN.pdf">下载英文手册 PDF <span class="sub">DMS_User_Manual-261209-EN.pdf</span></a>
     </div>
   </div>
 
@@ -1183,9 +1183,9 @@
 
       <!-- 11 -->
       <section class="chapter" id="databook-zh">
-        <div class="chapter-head"><span class="chapter-num">11</span><h2 class="chapter-title disp">生成数据手册（PDF 或 Word）</h2></div>
+        <div class="chapter-head"><span class="chapter-num">11</span><h2 class="chapter-title disp">生成数据手册（PDF / Word / 网页）</h2></div>
         <div class="chapter-body">
-          <p class="lead">"数据手册"功能可以把文件夹树里的文档合并成一份带封面、目录和分节书签的正式手册，非常适合作为交付资料或存档打印，有手动选择生成 PDF、按文件夹自动生成 Word 两种模式。</p>
+          <p class="lead">"数据手册"功能可以把文件夹树里的文档合并成一份带封面、目录和分节书签的正式手册，非常适合作为交付资料或存档打印，有手动选择生成 PDF、按文件夹自动生成 Word 两种模式；另有"并排（照片 + 描述）"模式，可生成 PDF 或可在线发布、带表单的网页（11.3–11.5）。</p>
 
           <div class="sub">
             <h3>11.1 手动选择文档，生成 PDF</h3>
@@ -1217,6 +1217,58 @@
             <div class="callout note">
               <span class="callout-label">和 PDF 模式的区别</span>
               两种模式生成的都是全新文件，不会改动文件夹里原有的文档；Word 模式里的表格、标题、正文都是可编辑的原生 Word 内容，不是把 PDF 页面当图片贴进去，方便生成后再手动增删小段文字或调整格式。
+            </div>
+          </div>
+
+          <div class="sub">
+            <h3>11.3 并排手册（照片 + 描述）：PDF 或网页</h3>
+            <p>"并排（照片 + 描述）"模式把每份文档做成一页：左边是文档本身（照片、视频或 PDF 页面），右边是它的描述文字。适合做相册、房源介绍、设备巡检记录等"一张图配一段说明"的资料。</p>
+            <ol class="steps">
+              <li>切换到 <b>"数据手册"</b> 标签页，选择 <b>"并排（照片 + 描述）"</b>。</li>
+              <li>勾选要包含的文档（可用"全选""清除"），点击 <b>"生成并排手册"</b>。</li>
+              <li>填写标题并选择格式：<b>PDF（横向）</b>——每份文档一页，自动下载并在项目文件夹里存一份副本（PDF 不能播放视频，视频只显示提示文字）；或 <b>网页（视频可播放）</b>——生成一个网页文件夹（index.html + 照片/视频），任何浏览器离线打开即可，视频可以直接播放，可勾选"同时打包成 .zip"方便发给别人。</li>
+              <li>点击 <b>"生成并下载"</b>（PDF）或 <b>"生成并打开"</b>（网页）。网页生成后会自动在浏览器中打开，并提供"再次打开网页""在文件夹中显示"和 <b>"发布到 GitHub（在线网址）"</b>（见 11.4）。</li>
+            </ol>
+            <div class="callout tip">
+              <span class="callout-label">提示</span>
+              照片页会自动在下方显示拍摄日期和地点（如果照片里有这些信息）；描述里粘贴的截图也会一并显示。
+            </div>
+          </div>
+
+          <div class="sub">
+            <h3>11.4 发布到 GitHub（在线网址）</h3>
+            <p>生成的并排网页可以一键发布到 GitHub Pages，得到一个公开网址（形如 <span class="mono">https://用户名.github.io/网址名称/</span>），任何人用手机或电脑打开即可浏览。</p>
+            <ol class="steps">
+              <li>生成"网页"格式后，在成功提示中点击 <b>"发布到 GitHub（在线网址）"</b>。</li>
+              <li>第一次使用需要 GitHub 访问令牌（只需设置一次）：点 <b>"点这里创建"</b>，在 GitHub 页面勾选 "repo"、选择有效期，点 Generate token，把令牌粘贴回 DMS 点"保存"。如果电脑上已登录 GitHub CLI（gh），DMS 会自动使用它的令牌。</li>
+              <li>填写网址名称（仓库名，只能用英文字母、数字、- _ .），点发布。完成后显示"已发布！在线网址：…"。</li>
+            </ol>
+            <div class="callout warn">
+              <span class="callout-label">注意</span>
+              网页是公开的：任何拿到网址的人都能看到这些照片、视频和描述。超过 70 MB 的视频会自动压缩为 720p（需已安装 ffmpeg），并去除拍摄地点等信息；整个网站上限约 1 GB。刚发布时如果显示 404，请过 1–2 分钟再刷新。
+            </div>
+            <div class="callout tip">
+              <span class="callout-label">提示</span>
+              用同一个名字再次发布会更新原网页，网址不变。DMS 只会覆盖它自己发布过的仓库，同名的其他 GitHub 项目会被拒绝覆盖。
+            </div>
+          </div>
+
+          <div class="sub">
+            <h3>11.5 网页上的在线表单（预订 / 登记）</h3>
+            <p>并排网页的每一页还可以带一个在线表单，例如房屋预订（姓名、入住/退房日期、电话、邮箱）或活动登记。访客提交的资料存进您自己的 Google 表格（只有您能看到，免费，访客不需要账号），DMS 再把它们取回写成本地 Excel 文件。</p>
+            <p><b>一次性设置（约 5 分钟）：</b></p>
+            <ol class="steps">
+              <li>在并排对话框中选"网页"格式，点 <b>"先设置在线预订（一次性，约 5 分钟）"</b>。</li>
+              <li>打开 <span class="mono">sheets.new</span> 新建一个 Google 表格，起名如"预订"。</li>
+              <li>菜单 扩展程序 → Apps Script，删掉原有代码，在 DMS 中点"复制代码"，整段粘贴进去并保存。</li>
+              <li>点 部署 → 新建部署 → 齿轮选"Web 应用"；执行身份"我"，谁有权访问"任何人"；点 部署 并授权（出现"Google 未验证此应用"时点 高级 → 转至…）。</li>
+              <li>复制以 <span class="mono">https://script.google.com/</span> 开头的 Web 应用网址，粘贴到 DMS，点 <b>"保存并测试"</b>，显示"连接成功"即完成。</li>
+            </ol>
+            <p><b>表单模板：</b>勾选 <b>"加入在线表单"</b> 后选择一个模板，或点 <b>"编辑模板…"</b>。每个模板有自己的名称（也是 Google 表格的标签名和本地 Excel 文件名）、表单标题、可选说明文字和提交按钮文字；字段类型有文字、多行文字、日期、电话、邮箱、数字、是/否、下拉选择，可设为必填，可拖动排序，也可"批量添加（每行一项）"一次粘贴一整列。</p>
+            <p><b>取回资料：</b>在"并排（照片 + 描述）"模式底部点 <b>"取回在线表单资料 → Excel"</b>，新提交的资料会追加写入"模板名称.xlsx"（房屋预订为 bookings.xlsx），放在该网页对应文档所在的 DMS 文件夹里。</p>
+            <div class="callout note">
+              <span class="callout-label">说明</span>
+              只追加新资料，不会覆盖您在 Excel 里自己改过的内容。设置或修改模板后，要勾选"加入在线表单"重新生成并再次发布，旧网页才会带上新表单。以后若提示"脚本是旧版"，复制新代码覆盖后在 Apps Script 中 部署 → 管理部署 → ✏️ 编辑 → 版本选"新版本" → 部署，网址不变。
             </div>
           </div>
         </div>
@@ -1478,7 +1530,7 @@
 
       <footer>
         <span>DMS.app — 用户手册</span>
-        <span>面向零基础新用户编写，根据当前版本整理 · 2026-11-28</span>
+        <span>面向零基础新用户编写，根据当前版本整理 · 2026-12-09</span>
       </footer>
 
     </main>
@@ -1496,7 +1548,7 @@
       <p class="tb-sub">DMS is a document and photo management system that runs on your own computer. It organizes the real files on your hard drive into a folder tree you can browse and search, all through your web browser — nothing is uploaded to any cloud server. This manual assumes you have never used DMS before: it starts with "how do I install it" and walks through the exact clicks for every feature.</p>
     </div>
     <div class="tb-fields">
-      <div class="tb-field"><div class="tb-field-label disp">Document</div><div class="tb-field-value mono">User Manual — rev. 2026-11-28</div></div>
+      <div class="tb-field"><div class="tb-field-label disp">Document</div><div class="tb-field-value mono">User Manual — rev. 2026-12-09</div></div>
       <div class="tb-field"><div class="tb-field-label disp">Audience</div><div class="tb-field-value mono">First-time DMS users</div></div>
       <div class="tb-field"><div class="tb-field-label disp">Platforms</div><div class="tb-field-value mono">macOS · Windows</div></div>
       <div class="tb-field"><div class="tb-field-label disp">Chapters</div><div class="tb-field-value mono">01–17 + FAQ</div></div>
@@ -1507,8 +1559,8 @@
       <a class="dl-btn secondary" href="https://github.com/davidpang2004/PMS-002/releases">See all past releases</a>
     </div>
     <div class="dl-row">
-      <a class="dl-btn secondary" href="DMS_User_Manual-261208-CN.pdf">Download Manual PDF (Chinese) <span class="sub">DMS_User_Manual-261208-CN.pdf</span></a>
-      <a class="dl-btn secondary" href="DMS_User_Manual-261208-EN.pdf">Download Manual PDF (English) <span class="sub">DMS_User_Manual-261208-EN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261209-CN.pdf">Download Manual PDF (Chinese) <span class="sub">DMS_User_Manual-261209-CN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261209-EN.pdf">Download Manual PDF (English) <span class="sub">DMS_User_Manual-261209-EN.pdf</span></a>
     </div>
   </div>
 
@@ -2425,9 +2477,9 @@
 
       <!-- 11 -->
       <section class="chapter" id="databook-en">
-        <div class="chapter-head"><span class="chapter-num">11</span><h2 class="chapter-title disp">Generating a Databook (PDF or Word)</h2></div>
+        <div class="chapter-head"><span class="chapter-num">11</span><h2 class="chapter-title disp">Generating a Databook (PDF, Word or Web Page)</h2></div>
         <div class="chapter-body">
-          <p class="lead">The "Data book" feature merges documents into one formal book, complete with a cover page, table of contents, and per-section bookmarks — ideal as a handoff package or for archival printing. There are two modes: manually pick documents for a PDF, or auto-generate an editable Word file straight from a folder.</p>
+          <p class="lead">The "Data book" feature merges documents into one formal book, complete with a cover page, table of contents, and per-section bookmarks — ideal as a handoff package or for archival printing. There are two modes: manually pick documents for a PDF, or auto-generate an editable Word file straight from a folder. A third, "Side by Side" mode makes a photo + description PDF or a web page that can be published online with a form (11.3–11.5).</p>
 
           <div class="sub">
             <h3>11.1 Hand-pick documents, generate a PDF</h3>
@@ -2459,6 +2511,58 @@
             <div class="callout note">
               <span class="callout-label">How this differs from PDF mode</span>
               Both modes produce a brand-new file without touching anything in your folders; the Word mode's tables, headings, and body text are genuine editable Word content, not PDF pages pasted in as images, so it's easy to add or tweak small pieces of text afterward.
+            </div>
+          </div>
+
+          <div class="sub">
+            <h3>11.3 Side by Side (photo + description): PDF or web page</h3>
+            <p>The "Side by Side" mode makes one page per document: the document itself (photo, video or PDF page) on the left, its Description on the right. Good for photo albums, rental listings, inspection records — anything that is "a picture with a paragraph".</p>
+            <ol class="steps">
+              <li>Switch to the <b>"Data book"</b> tab and choose <b>"Side by Side"</b>.</li>
+              <li>Check the documents to include ("Select all" / "Clear" work here too) and click <b>"Generate Side by Side"</b>.</li>
+              <li>Enter a title and pick a format: <b>PDF (landscape)</b> — one page per document, downloaded automatically with a copy saved in the project folder (PDFs can't play video, so a video shows only a note); or <b>Web page (videos play)</b> — a web folder (index.html + photos/videos) that opens offline in any browser with playable videos; tick "Also make a .zip" to get one file that's easy to send.</li>
+              <li>Click <b>"Generate and download"</b> (PDF) or <b>"Generate and open"</b> (web page). The web page opens in your browser, and the dialog offers "Open web page again", "Show in folder" and <b>"Publish to GitHub (online link)"</b> (see 11.4).</li>
+            </ol>
+            <div class="callout tip">
+              <span class="callout-label">Tip</span>
+              Photo pages automatically show the date taken and location below the photo when the photo carries them; screenshots pasted into a Description are shown too.
+            </div>
+          </div>
+
+          <div class="sub">
+            <h3>11.4 Publishing to GitHub (online link)</h3>
+            <p>A Side by Side web page can be published to GitHub Pages in one step, giving a public link (like <span class="mono">https://username.github.io/site-name/</span>) that anyone can open on a phone or computer.</p>
+            <ol class="steps">
+              <li>After generating the web page format, click <b>"Publish to GitHub (online link)"</b> in the success message.</li>
+              <li>The first time, a GitHub access token is needed (one-time setup): click <b>"create one here"</b>, keep "repo" checked, pick an expiration, click Generate token, then paste the token into DMS and click "Save". If the GitHub CLI (gh) is signed in on this computer, DMS uses its token automatically.</li>
+              <li>Enter a site name (the repository name: English letters, digits, - _ . only) and publish. When it's done you'll see "Published! Online link: …".</li>
+            </ol>
+            <div class="callout warn">
+              <span class="callout-label">Note</span>
+              The page is public: anyone with the link can see the photos, videos and descriptions. Videos over 70 MB are shrunk to 720p automatically (needs ffmpeg) with location and other metadata removed; the whole site is limited to about 1 GB. If the link shows 404 right after publishing, wait 1–2 minutes and refresh.
+            </div>
+            <div class="callout tip">
+              <span class="callout-label">Tip</span>
+              Publishing again under the same name updates the page; the link stays the same. DMS only overwrites repositories it published itself — an unrelated GitHub project with the same name is refused.
+            </div>
+          </div>
+
+          <div class="sub">
+            <h3>11.5 Online forms on the web page (bookings / registration)</h3>
+            <p>Each page of a Side by Side web page can carry an online form — for example a house booking (name, check-in/check-out, phone, email) or an event registration. Entries are stored in your own Google Sheet (only you can see it; free; visitors need no account), and DMS pulls them back into a local Excel file.</p>
+            <p><b>One-time setup (about 5 minutes):</b></p>
+            <ol class="steps">
+              <li>In the Side by Side dialog choose the web page format and click <b>"Set up online bookings first (one time, ~5 minutes)"</b>.</li>
+              <li>Open <span class="mono">sheets.new</span> to create a Google Sheet and name it, e.g. "Bookings".</li>
+              <li>Menu Extensions → Apps Script; delete the existing code, click "Copy code" in DMS, paste it all in and save.</li>
+              <li>Click Deploy → New deployment → gear icon → "Web app"; Execute as: Me; Who has access: Anyone; click Deploy and authorize (if you see "Google hasn't verified this app", click Advanced → Go to …).</li>
+              <li>Copy the Web app URL (starts with <span class="mono">https://script.google.com/</span>), paste it into DMS and click <b>"Save &amp; test"</b>. "Connected!" means you're done.</li>
+            </ol>
+            <p><b>Form templates:</b> tick <b>"Add online form"</b> and pick a template, or click <b>"Edit templates…"</b>. Each template has a name (also its Google Sheet tab and local Excel file name), a form heading, an optional note and the submit button text. Field types are Text, Long text, Date, Phone, Email, Number, Yes / No and Choice list; fields can be Required, dragged to reorder, or added in bulk with "Add several (one per line)".</p>
+            <p><b>Getting the entries:</b> at the bottom of the Side by Side mode click <b>"Get online form entries → Excel"</b>. New entries are appended to "&lt;template name&gt;.xlsx" (bookings.xlsx for the house-booking form) in the DMS folder holding that page's document.</p>
+            <div class="callout note">
+              <span class="callout-label">Notes</span>
+              Only new entries are appended; your own edits in the workbook are kept. After setting up or changing a template, regenerate with "Add online form" ticked and publish again — older pages don't get the new form on their own. If DMS later says the script is old, paste the new code over it, then in Apps Script choose Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy; the URL stays the same.
             </div>
           </div>
         </div>
@@ -2720,7 +2824,7 @@
 
       <footer>
         <span>DMS.app — User Manual</span>
-        <span>Written for first-time users, compiled against the current release · rev. 2026-11-28</span>
+        <span>Written for first-time users, compiled against the current release · rev. 2026-12-09</span>
       </footer>
 
     </main>
@@ -2851,6 +2955,10 @@
     ['密钥','api key','apikey','api'],
     ['图表','趋势','chart','graph','trend','trends'],
     ['数据手册','报告','databook','data book','report'],
+    ['并排','照片 + 描述','side by side','photo + description','相册','album'],
+    ['发布','网址','在线网址','publish','github pages','online link','网页','web page','website'],
+    ['表单','预订','登记','form','forms','booking','bookings','registration','google 表格','google sheet','apps script'],
+    ['excel','xlsx','表格','spreadsheet'],
     ['合并','combine','merge'],
     ['重复','相似','duplicate','duplicates','similar'],
     ['安装','install','installation','setup'],
