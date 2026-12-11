@@ -253,7 +253,7 @@
       <p class="tb-sub">DMS 是一款运行在您自己电脑上的文档与照片管理系统。它把您硬盘上的真实文件，组织成一棵可以随意展开、搜索的文件夹树，全部通过浏览器操作，不上传到任何云端服务器。本手册假定您此前从未使用过 DMS，会从"如何安装"开始，逐步讲到每一项功能的具体点击步骤。</p>
     </div>
     <div class="tb-fields">
-      <div class="tb-field"><div class="tb-field-label disp">文档</div><div class="tb-field-value mono">用户手册 · 2026-12-09</div></div>
+      <div class="tb-field"><div class="tb-field-label disp">文档</div><div class="tb-field-value mono">用户手册 · 2026-12-10</div></div>
       <div class="tb-field"><div class="tb-field-label disp">适用对象</div><div class="tb-field-value mono">完全没用过 DMS 的新用户</div></div>
       <div class="tb-field"><div class="tb-field-label disp">支持平台</div><div class="tb-field-value mono">macOS · Windows</div></div>
       <div class="tb-field"><div class="tb-field-label disp">章节</div><div class="tb-field-value mono">01–17 + 常见问题</div></div>
@@ -264,8 +264,8 @@
       <a class="dl-btn secondary" href="https://github.com/davidpang2004/PMS-002/releases">查看全部历史版本</a>
     </div>
     <div class="dl-row">
-      <a class="dl-btn secondary" href="DMS_User_Manual-261209-CN.pdf">下载中文手册 PDF <span class="sub">DMS_User_Manual-261209-CN.pdf</span></a>
-      <a class="dl-btn secondary" href="DMS_User_Manual-261209-EN.pdf">下载英文手册 PDF <span class="sub">DMS_User_Manual-261209-EN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261210-CN.pdf">下载中文手册 PDF <span class="sub">DMS_User_Manual-261210-CN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261210-EN.pdf">下载英文手册 PDF <span class="sub">DMS_User_Manual-261210-EN.pdf</span></a>
     </div>
   </div>
 
@@ -568,7 +568,7 @@
 
           <div class="sub">
             <h3>4.6 照片和视频自动按年月归档</h3>
-            <p>把某个文件夹设为"照片根目录"（第 10 章）后，上传的照片会自动读取拍摄日期，在这个根目录下自动创建"2026"→"08"这样的年/月子文件夹并归入对应位置；如果照片带 GPS 定位信息，拍摄地点也会一并识别出来。iPhone 拍摄的 HEIC 格式照片无需手动转换即可直接预览。</p>
+            <p>把某个文件夹设为"照片根目录"（第 10 章）后，上传的照片会自动读取拍摄日期，在这个根目录下自动创建"2026"→"08"这样的年/月子文件夹并归入对应位置；如果照片带 GPS 定位信息，拍摄地点也会一并识别出来。iPhone 拍摄的 HEIC 格式照片无需手动转换即可直接预览（Mac 和 Windows 都可以，包括缩略图和查找相似照片）。"HEIC 转 JPG"工具只用于电脑上的照片文件夹，不能用在 DMS 自己的存储文件夹。</p>
             <p>视频文件现在同样会按年月自动归档：MP4、MOV 等格式会直接读取视频文件内部记录的实际拍摄时间；其他视频格式没有这类信息，则改用文件本身的"修改日期"来归档。</p>
           </div>
 
@@ -1255,8 +1255,15 @@
 
           <div class="sub">
             <h3>11.5 网页上的在线表单（预订 / 登记）</h3>
-            <p>并排网页的每一页还可以带一个在线表单，例如房屋预订（姓名、入住/退房日期、电话、邮箱）或活动登记。访客提交的资料存进您自己的 Google 表格（只有您能看到，免费，访客不需要账号），DMS 再把它们取回写成本地 Excel 文件。</p>
-            <p><b>一次性设置（约 5 分钟）：</b></p>
+            <p>并排网页的每一页还可以带一个在线表单，例如房屋预订（姓名、入住/退房日期、电话、邮箱）或活动登记。访客提交的资料存进您自己的 Google 账号（只有您能看到，免费，访客不需要账号），DMS 再把它们取回写成本地 Excel 文件。</p>
+            <p><b>自动设置（推荐）：用 Google 登录</b></p>
+            <ol class="steps">
+              <li>在并排对话框中选"网页"格式，点 <b>"先设置在线预订"</b>（或"连接设置"）。</li>
+              <li>在绿色的"自动设置（推荐）"框中点 <b>"用 Google 登录"</b>，在 Google 自己的登录页选择账号、输入密码，并允许 DMS 建立表单和读取回复。DMS 看不到您的密码。</li>
+              <li>显示"✓ 已用 Google 登录"即完成，下面的手动设置可以跳过。</li>
+            </ol>
+            <p>以后第一次用某个模板生成网页时，DMS 会在您的 Google 账号里为该模板自动建立并发布一个 Google 表单（每个模板一个，以后重复使用）。在 <span class="mono">forms.google.com</span> → 模板名称 →"回复"中可以看到所有提交的资料。如出现"Google 未验证此应用"，点 高级 → 转至 DMS；如显示"已屏蔽访问"，请让提供 DMS 的人把您的 Google 账号加为测试用户，或改用手动设置。</p>
+            <p><b>或者：手动设置 Google 表格（约 5 分钟）：</b></p>
             <ol class="steps">
               <li>在并排对话框中选"网页"格式，点 <b>"先设置在线预订（一次性，约 5 分钟）"</b>。</li>
               <li>打开 <span class="mono">sheets.new</span> 新建一个 Google 表格，起名如"预订"。</li>
@@ -1265,7 +1272,9 @@
               <li>复制以 <span class="mono">https://script.google.com/</span> 开头的 Web 应用网址，粘贴到 DMS，点 <b>"保存并测试"</b>，显示"连接成功"即完成。</li>
             </ol>
             <p><b>表单模板：</b>勾选 <b>"加入在线表单"</b> 后选择一个模板，或点 <b>"编辑模板…"</b>。每个模板有自己的名称（也是 Google 表格的标签名和本地 Excel 文件名）、表单标题、可选说明文字和提交按钮文字；字段类型有文字、多行文字、日期、电话、邮箱、数字、是/否、下拉选择，可设为必填，可拖动排序，也可"批量添加（每行一项）"一次粘贴一整列。</p>
-            <p><b>取回资料：</b>在"并排（照片 + 描述）"模式底部点 <b>"取回在线表单资料 → Excel"</b>，新提交的资料会追加写入"模板名称.xlsx"（房屋预订为 bookings.xlsx），放在该网页对应文档所在的 DMS 文件夹里。</p>
+            <p><b>单独的 Google 表格（可选）：</b>想让某个协会或活动的资料存进自己的表格，可在模板中填入另一个已部署脚本的 Web 应用网址，点"测试"再保存。</p>
+            <p><b>语音输入：</b>文字、多行文字、数字、电话、邮箱字段旁有 🎤 按钮，访客可在电脑或 iPhone Safari 上用英文或中文说话填写（表单顶部选择语言，第一次需允许麦克风）。不支持语音识别的浏览器会改为提示使用键盘听写。</p>
+            <p><b>取回资料：</b>在"并排（照片 + 描述）"模式左侧面板上方（"全选/清除"下面）点 <b>"取回在线表单资料 → Excel"</b>，新提交的资料会追加写入"模板名称.xlsx"（房屋预订为 bookings.xlsx），放在该网页对应文档所在的 DMS 文件夹里。</p>
             <div class="callout note">
               <span class="callout-label">说明</span>
               只追加新资料，不会覆盖您在 Excel 里自己改过的内容。设置或修改模板后，要勾选"加入在线表单"重新生成并再次发布，旧网页才会带上新表单。以后若提示"脚本是旧版"，复制新代码覆盖后在 Apps Script 中 部署 → 管理部署 → ✏️ 编辑 → 版本选"新版本" → 部署，网址不变。
@@ -1530,7 +1539,7 @@
 
       <footer>
         <span>DMS.app — 用户手册</span>
-        <span>面向零基础新用户编写，根据当前版本整理 · 2026-12-09</span>
+        <span>面向零基础新用户编写，根据当前版本整理 · 2026-12-10</span>
       </footer>
 
     </main>
@@ -1548,7 +1557,7 @@
       <p class="tb-sub">DMS is a document and photo management system that runs on your own computer. It organizes the real files on your hard drive into a folder tree you can browse and search, all through your web browser — nothing is uploaded to any cloud server. This manual assumes you have never used DMS before: it starts with "how do I install it" and walks through the exact clicks for every feature.</p>
     </div>
     <div class="tb-fields">
-      <div class="tb-field"><div class="tb-field-label disp">Document</div><div class="tb-field-value mono">User Manual — rev. 2026-12-09</div></div>
+      <div class="tb-field"><div class="tb-field-label disp">Document</div><div class="tb-field-value mono">User Manual — rev. 2026-12-10</div></div>
       <div class="tb-field"><div class="tb-field-label disp">Audience</div><div class="tb-field-value mono">First-time DMS users</div></div>
       <div class="tb-field"><div class="tb-field-label disp">Platforms</div><div class="tb-field-value mono">macOS · Windows</div></div>
       <div class="tb-field"><div class="tb-field-label disp">Chapters</div><div class="tb-field-value mono">01–17 + FAQ</div></div>
@@ -1559,8 +1568,8 @@
       <a class="dl-btn secondary" href="https://github.com/davidpang2004/PMS-002/releases">See all past releases</a>
     </div>
     <div class="dl-row">
-      <a class="dl-btn secondary" href="DMS_User_Manual-261209-CN.pdf">Download Manual PDF (Chinese) <span class="sub">DMS_User_Manual-261209-CN.pdf</span></a>
-      <a class="dl-btn secondary" href="DMS_User_Manual-261209-EN.pdf">Download Manual PDF (English) <span class="sub">DMS_User_Manual-261209-EN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261210-CN.pdf">Download Manual PDF (Chinese) <span class="sub">DMS_User_Manual-261210-CN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261210-EN.pdf">Download Manual PDF (English) <span class="sub">DMS_User_Manual-261210-EN.pdf</span></a>
     </div>
   </div>
 
@@ -1862,7 +1871,7 @@
 
           <div class="sub">
             <h3>4.6 Photos and videos auto-filed by year and month</h3>
-            <p>Once a folder is set as the "photo root" (Chapter 10), uploaded photos automatically read their capture date and get filed into "2026" → "08"-style year/month subfolders under it. If a photo carries GPS data, the shooting location is picked up too. HEIC photos from an iPhone preview correctly with no manual conversion.</p>
+            <p>Once a folder is set as the "photo root" (Chapter 10), uploaded photos automatically read their capture date and get filed into "2026" → "08"-style year/month subfolders under it. If a photo carries GPS data, the shooting location is picked up too. HEIC photos from an iPhone preview correctly with no manual conversion (on Mac and Windows, thumbnails and Find near-duplicates included). The HEIC → JPG tool is only for photo folders on your computer, not DMS's own storage folder.</p>
             <p>Videos are now filed the same way: MP4/MOV-family files use the recording timestamp embedded in the video itself, while other video formats fall back to the file's own modified date.</p>
           </div>
 
@@ -2549,8 +2558,15 @@
 
           <div class="sub">
             <h3>11.5 Online forms on the web page (bookings / registration)</h3>
-            <p>Each page of a Side by Side web page can carry an online form — for example a house booking (name, check-in/check-out, phone, email) or an event registration. Entries are stored in your own Google Sheet (only you can see it; free; visitors need no account), and DMS pulls them back into a local Excel file.</p>
-            <p><b>One-time setup (about 5 minutes):</b></p>
+            <p>Each page of a Side by Side web page can carry an online form — for example a house booking (name, check-in/check-out, phone, email) or an event registration. Entries are stored in your own Google account (only you can see them; free; visitors need no account), and DMS pulls them back into a local Excel file.</p>
+            <p><b>Automatic setup (recommended): Sign in with Google</b></p>
+            <ol class="steps">
+              <li>In the Side by Side dialog choose the web page format and click <b>"Set up online bookings first"</b> (or "Connection settings").</li>
+              <li>In the green "Automatic setup (recommended)" box click <b>"Sign in with Google"</b>. On Google's own sign-in page choose your account, enter your password and allow DMS to create forms and read their responses. DMS never sees your password.</li>
+              <li>When it shows "✓ Signed in with Google", you're done — skip the manual setup below.</li>
+            </ol>
+            <p>The first time you generate a web page with a template, DMS creates and publishes a Google Form for that template in your Google account (one per template, reused afterwards). All entries are visible at <span class="mono">forms.google.com</span> → the template's name → Responses. If Google says "Google hasn't verified this app", click Advanced → Go to DMS; if it says "Access blocked", ask the person who gave you DMS to add your Google account as a test user, or use the manual setup.</p>
+            <p><b>Or: manual setup with a Google Sheet (about 5 minutes):</b></p>
             <ol class="steps">
               <li>In the Side by Side dialog choose the web page format and click <b>"Set up online bookings first (one time, ~5 minutes)"</b>.</li>
               <li>Open <span class="mono">sheets.new</span> to create a Google Sheet and name it, e.g. "Bookings".</li>
@@ -2559,7 +2575,9 @@
               <li>Copy the Web app URL (starts with <span class="mono">https://script.google.com/</span>), paste it into DMS and click <b>"Save &amp; test"</b>. "Connected!" means you're done.</li>
             </ol>
             <p><b>Form templates:</b> tick <b>"Add online form"</b> and pick a template, or click <b>"Edit templates…"</b>. Each template has a name (also its Google Sheet tab and local Excel file name), a form heading, an optional note and the submit button text. Field types are Text, Long text, Date, Phone, Email, Number, Yes / No and Choice list; fields can be Required, dragged to reorder, or added in bulk with "Add several (one per line)".</p>
-            <p><b>Getting the entries:</b> at the bottom of the Side by Side mode click <b>"Get online form entries → Excel"</b>. New entries are appended to "&lt;template name&gt;.xlsx" (bookings.xlsx for the house-booking form) in the DMS folder holding that page's document.</p>
+            <p><b>Own Google Sheet (optional):</b> to keep one association's or event's entries in a sheet of its own, paste another deployed script's Web app URL into the template, click Test, then Save.</p>
+            <p><b>Voice input:</b> Text, Long text, Number, Phone and Email fields have a 🎤 button, so visitors can speak English or Chinese instead of typing, on a computer or in Safari on iPhone (choose the language at the top of the form; allow the microphone the first time). Browsers without voice recognition show a keyboard-dictation hint instead.</p>
+            <p><b>Getting the entries:</b> at the top of the Side by Side mode's left panel (under Select all / Clear) click <b>"Get online form entries → Excel"</b>. New entries are appended to "&lt;template name&gt;.xlsx" (bookings.xlsx for the house-booking form) in the DMS folder holding that page's document.</p>
             <div class="callout note">
               <span class="callout-label">Notes</span>
               Only new entries are appended; your own edits in the workbook are kept. After setting up or changing a template, regenerate with "Add online form" ticked and publish again — older pages don't get the new form on their own. If DMS later says the script is old, paste the new code over it, then in Apps Script choose Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy; the URL stays the same.
@@ -2824,7 +2842,7 @@
 
       <footer>
         <span>DMS.app — User Manual</span>
-        <span>Written for first-time users, compiled against the current release · rev. 2026-12-09</span>
+        <span>Written for first-time users, compiled against the current release · rev. 2026-12-10</span>
       </footer>
 
     </main>
