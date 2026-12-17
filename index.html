@@ -253,7 +253,7 @@
       <p class="tb-sub">DMS 是一款运行在您自己电脑上的文档与照片管理系统。它把您硬盘上的真实文件，组织成一棵可以随意展开、搜索的文件夹树，全部通过浏览器操作，不上传到任何云端服务器。本手册假定您此前从未使用过 DMS，会从"如何安装"开始，逐步讲到每一项功能的具体点击步骤。</p>
     </div>
     <div class="tb-fields">
-      <div class="tb-field"><div class="tb-field-label disp">文档</div><div class="tb-field-value mono">用户手册 · 2026-12-10</div></div>
+      <div class="tb-field"><div class="tb-field-label disp">文档</div><div class="tb-field-value mono">用户手册 · 2026-12-16</div></div>
       <div class="tb-field"><div class="tb-field-label disp">适用对象</div><div class="tb-field-value mono">完全没用过 DMS 的新用户</div></div>
       <div class="tb-field"><div class="tb-field-label disp">支持平台</div><div class="tb-field-value mono">macOS · Windows</div></div>
       <div class="tb-field"><div class="tb-field-label disp">章节</div><div class="tb-field-value mono">01–17 + 常见问题</div></div>
@@ -264,8 +264,8 @@
       <a class="dl-btn secondary" href="https://github.com/davidpang2004/PMS-002/releases">查看全部历史版本</a>
     </div>
     <div class="dl-row">
-      <a class="dl-btn secondary" href="DMS_User_Manual-261210-CN.pdf">下载中文手册 PDF <span class="sub">DMS_User_Manual-261210-CN.pdf</span></a>
-      <a class="dl-btn secondary" href="DMS_User_Manual-261210-EN.pdf">下载英文手册 PDF <span class="sub">DMS_User_Manual-261210-EN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261216-CN.pdf">下载中文手册 PDF <span class="sub">DMS_User_Manual-261216-CN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261216-EN.pdf">下载英文手册 PDF <span class="sub">DMS_User_Manual-261216-EN.pdf</span></a>
     </div>
   </div>
 
@@ -762,6 +762,7 @@
             <ul class="plain">
               <li>在文档卡片上点击"重命名"，可同时修改磁盘上的文件名和显示名称。</li>
               <li>勾选一份或多份文档后点击"下载"，可以把它们复制到您指定的文件夹（默认是系统的"下载"文件夹），完成后能直接打开该文件夹查看。</li>
+              <li><b>复制到剪贴板</b>：点击 <b>"多选"</b>，勾选文档后点击 <b>"复制"</b>，再切换到文件夹窗口、邮件或聊天软件，按 <b>Cmd+V</b>（Mac）或 <b>Ctrl+V</b>（Windows）粘贴。粘贴出来的是副本，不会影响 DMS 里的原文件。</li>
             </ul>
           </div>
 
@@ -807,6 +808,7 @@
               <li><b>上一份 / 下一份</b>：预览窗口打开一份文档时，可以点击窗口两侧的箭头，或直接按键盘左右方向键，在当前文件夹的文档之间快速切换，不用每次都关掉预览重新点选。</li>
               <li><b>批量重命名</b>：点击工具栏上的 <b>"批量重命名"</b>，DMS 会为当前文件夹里的每份文档生成一个新文件名——格式为"日期+地点前 10 个字符+原文件名"（例如 <span class="mono">20260815旧金山-合同.pdf</span>），日期和地点分别取自文档自身的日期与位置元数据；确认预览列表无误后一次性完成改名，磁盘上的实际文件名也会同步更新。</li>
               <li><b>批量用 AI 提取参数</b>：想给一批文档统一填同一个关键参数，不用逐份打开手动录入——点击工具栏上的 <b>"AI 填参数"</b>，勾选文档后选一个已有或新建的参数名，DMS 会逐份读取每份文档的页面图像来识别对应数值，结果先列出来供确认，点"应用"才会真正写入（用法细节见 7.4 节，需先按第 8 章配置好 AI）。</li>
+              <li><b>批量添加描述</b>：点击 <b>"批量添加描述"</b>，勾选多份文档，为它们统一填写同一段描述（会替换各自原有的描述）。在这个模式下，也可以对勾选的文档使用"下载""复制"和"删除"。</li>
             </ul>
           </div>
 
@@ -1178,6 +1180,28 @@
               这个文件夹里的照片只是"链接"过来的，原照片仍保留在其原始文件夹中——按 5.6 节的一般规则，在别处删除通常只会解除当前文件夹的引用。但如果直接在"疑似重复照片 / 组N"里点删除，DMS 会把这份照片<b>从它所有的位置一并移除</b>（包括原始文件夹），并移入"Not Show in Tree"回收文件夹，这样才能真正达到清理重复照片、释放空间的目的。
             </div>
           </div>
+
+          <div class="sub">
+            <h3>10.6 按样本查找相似照片，或把整个文件夹的相似照片分组</h3>
+            <p>10.5 节只在您勾选的照片之间比较。如果想拿一张或几张照片当"样本"，在整个文件夹（含所有子文件夹）甚至 DMS 以外的文件夹里找相似的照片，请用这里的方法。</p>
+            <p><b>按样本查找</b></p>
+            <ol class="steps">
+              <li>点击 <b>"查找相似照片"</b>，勾选一张或几张样本照片，再点击 <b>"查找与所选相似的照片…"</b>。</li>
+              <li>选择"搜索位置"：<b>"DMS 中的文件夹"</b>（默认是当前文件夹，可以改选别的，样本不必在那里），或 <b>"电脑上的文件夹"</b>（点"浏览…"选择电脑或外接硬盘上的文件夹；DMS 只读取，不会改动这些照片）。</li>
+              <li>选择模式：<b>"内容相似"</b>——同一场景、物体或人物，换个角度拍的也能找到（仅限 Mac，离线免费；Windows 上会自动改用"近似重复"）；<b>"近似重复"</b>——同一张照片的连拍、压缩或轻微修改版。</li>
+              <li>点击 <b>"开始搜索"</b>。结果按相似度从高到低排列；点照片勾选，点 🔍 放大。结果不理想时，调整"阈值"后点 <b>"重新搜索"</b>。</li>
+              <li>处理勾选的照片：填写"文件夹名"并点 <b>"链接到文件夹"</b>，把它们连同样本链接到根目录的"相似照片"下（原照片不移动）；或点 <b>"删除选中"</b>。如果搜索的是电脑上的文件夹，可在"导入到"中选择 DMS 文件夹，再点 <b>"导入 DMS"</b>；点 📂 可在访达/资源管理器中显示该照片。</li>
+            </ol>
+            <p><b>给整个文件夹的相似照片分组</b></p>
+            <ol class="steps">
+              <li>点击 <b>"查找相似照片"</b>，不用勾选照片，直接点击 <b>"文件夹内相似照片分组…"</b>，选择文件夹和模式后点 <b>"开始分组"</b>。</li>
+              <li>每组用 <b>★</b> 标出推荐保留的一张。可以点 <b>"选中除推荐(★)外的全部"</b> 再删除，或点 <b>"标记以便审查"</b>，放入"疑似重复照片"稍后处理。</li>
+            </ol>
+            <div class="callout tip">
+              <span class="callout-label">提示</span>
+              第一次搜索大文件夹较慢，可随时点"停止"；已分析的结果会被记住，下次快得多。分组时如果很多照片连成一个大组，请提高阈值。一次最多分组 20,000 张照片。
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1273,7 +1297,7 @@
             </ol>
             <p><b>表单模板：</b>勾选 <b>"加入在线表单"</b> 后选择一个模板，或点 <b>"编辑模板…"</b>。每个模板有自己的名称（也是 Google 表格的标签名和本地 Excel 文件名）、表单标题、可选说明文字和提交按钮文字；字段类型有文字、多行文字、日期、电话、邮箱、数字、是/否、下拉选择，可设为必填，可拖动排序，也可"批量添加（每行一项）"一次粘贴一整列。</p>
             <p><b>单独的 Google 表格（可选）：</b>想让某个协会或活动的资料存进自己的表格，可在模板中填入另一个已部署脚本的 Web 应用网址，点"测试"再保存。</p>
-            <p><b>语音输入：</b>文字、多行文字、数字、电话、邮箱字段旁有 🎤 按钮，访客可在电脑或 iPhone Safari 上用英文或中文说话填写（表单顶部选择语言，第一次需允许麦克风）。不支持语音识别的浏览器会改为提示使用键盘听写。</p>
+            <p><b>语音输入：</b>文字、多行文字、数字、电话、邮箱字段旁有 🎤 按钮，访客可在电脑或 iPhone Safari 上用英文或中文说话填写（表单顶部选择语言，第一次需允许麦克风）。不支持语音识别的浏览器会改为提示使用键盘听写。在微信、Facebook 等应用内打开时不显示 🎤，请用手机键盘上的 🎤，或改用 Safari、Chrome 打开（微信：点右上角 ⋯）。</p>
             <p><b>取回资料：</b>在"并排（照片 + 描述）"模式左侧面板上方（"全选/清除"下面）点 <b>"取回在线表单资料 → Excel"</b>，新提交的资料会追加写入"模板名称.xlsx"（房屋预订为 bookings.xlsx），放在该网页对应文档所在的 DMS 文件夹里。</p>
             <div class="callout note">
               <span class="callout-label">说明</span>
@@ -1539,7 +1563,7 @@
 
       <footer>
         <span>DMS.app — 用户手册</span>
-        <span>面向零基础新用户编写，根据当前版本整理 · 2026-12-10</span>
+        <span>面向零基础新用户编写，根据当前版本整理 · 2026-12-16</span>
       </footer>
 
     </main>
@@ -1557,7 +1581,7 @@
       <p class="tb-sub">DMS is a document and photo management system that runs on your own computer. It organizes the real files on your hard drive into a folder tree you can browse and search, all through your web browser — nothing is uploaded to any cloud server. This manual assumes you have never used DMS before: it starts with "how do I install it" and walks through the exact clicks for every feature.</p>
     </div>
     <div class="tb-fields">
-      <div class="tb-field"><div class="tb-field-label disp">Document</div><div class="tb-field-value mono">User Manual — rev. 2026-12-10</div></div>
+      <div class="tb-field"><div class="tb-field-label disp">Document</div><div class="tb-field-value mono">User Manual — rev. 2026-12-16</div></div>
       <div class="tb-field"><div class="tb-field-label disp">Audience</div><div class="tb-field-value mono">First-time DMS users</div></div>
       <div class="tb-field"><div class="tb-field-label disp">Platforms</div><div class="tb-field-value mono">macOS · Windows</div></div>
       <div class="tb-field"><div class="tb-field-label disp">Chapters</div><div class="tb-field-value mono">01–17 + FAQ</div></div>
@@ -1568,8 +1592,8 @@
       <a class="dl-btn secondary" href="https://github.com/davidpang2004/PMS-002/releases">See all past releases</a>
     </div>
     <div class="dl-row">
-      <a class="dl-btn secondary" href="DMS_User_Manual-261210-CN.pdf">Download Manual PDF (Chinese) <span class="sub">DMS_User_Manual-261210-CN.pdf</span></a>
-      <a class="dl-btn secondary" href="DMS_User_Manual-261210-EN.pdf">Download Manual PDF (English) <span class="sub">DMS_User_Manual-261210-EN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261216-CN.pdf">Download Manual PDF (Chinese) <span class="sub">DMS_User_Manual-261216-CN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261216-EN.pdf">Download Manual PDF (English) <span class="sub">DMS_User_Manual-261216-EN.pdf</span></a>
     </div>
   </div>
 
@@ -2065,6 +2089,7 @@
             <ul class="plain">
               <li>Click "Rename" on a document's card to change both the file on disk and its display name at once.</li>
               <li>Select one or more documents and click "Download" to copy them to a folder of your choice (the system Downloads folder by default), with the option to open that folder right away.</li>
+              <li><b>Copy to the clipboard</b>: click <b>"Select"</b>, check the documents and click <b>"Copy"</b>, then switch to a folder window, an email or a chat app and press <b>Cmd+V</b> (Mac) or <b>Ctrl+V</b> (Windows) to paste them. The pasted files are copies, so the originals in DMS aren't affected.</li>
             </ul>
           </div>
 
@@ -2110,6 +2135,7 @@
               <li><b>Previous / next</b>: with a document open in the preview window, click the arrows on either side of it, or just press the left/right arrow keys, to step through the current folder's documents without closing and reopening the preview each time.</li>
               <li><b>Batch rename</b>: click <b>"Batch rename"</b> in the toolbar to generate a new filename for every document in the current folder — in the form "date + first 10 characters of location + original name" (e.g. <span class="mono">20260815SanFrancisco-contract.pdf</span>), using each document's own date and location metadata. Review the preview list, confirm, and every file is renamed at once — including the actual file on disk.</li>
               <li><b>Batch AI-fill a parameter</b>: to fill in the same key parameter across a batch of documents without opening each one, click <b>"AI-fill parameter"</b> in the toolbar, check the documents, and pick an existing or new parameter name. DMS reads each document's page images to find the value, lists the results for you to review, and only writes them in once you click "Apply" (full flow in Section 7.4; needs AI configured per Chapter 8).</li>
+              <li><b>Batch add description</b>: click <b>"Batch add description"</b>, check several documents and give them all the same description (it replaces each one's existing description). "Download", "Copy" and "Delete" also work on the checked documents in this mode.</li>
             </ul>
           </div>
 
@@ -2481,6 +2507,28 @@
               Photos in this review folder are only linked there — the originals still live in their own folders, and by the general rule in Section 5.6, deleting elsewhere normally just removes that one reference. But deleting a photo directly from inside "Suspected duplicates / Group N" removes it from <b>every</b> location it's linked to, including the original folder, and moves it into the "Not Show in Tree" recycle folder — which is what actually frees up space and cleans up the duplicate.
             </div>
           </div>
+
+          <div class="sub">
+            <h3>10.6 Finding photos like a sample, or grouping a whole folder</h3>
+            <p>Section 10.5 compares only the photos you check. To use one or a few photos as samples and look for similar ones in a whole folder with all its subfolders, or even in a folder outside DMS, use the steps here.</p>
+            <p><b>Find photos like a sample</b></p>
+            <ol class="steps">
+              <li>Click <b>"Find near-duplicates"</b>, check one or a few sample photos, then click <b>"Find photos like these…"</b>.</li>
+              <li>Choose where to search: <b>"A DMS folder"</b> (the current folder by default; you can pick another, and the samples don't have to be in it), or <b>"A folder on this computer"</b> (click "Browse…" to pick a folder on this computer or an external drive; DMS only reads those photos and doesn't change them).</li>
+              <li>Choose a mode: <b>"Similar content"</b> finds the same scene, object or people, even from another angle (Mac only, offline and free; Windows switches to near-duplicates automatically). <b>"Near-duplicates"</b> finds burst shots and recompressed or slightly edited copies of the same photo.</li>
+              <li>Click <b>"Search"</b>. Results are sorted most similar first; click a photo to check it, or 🔍 to enlarge it. If the results aren't right, change the threshold and click <b>"Search again"</b>.</li>
+              <li>Use the checked photos: enter a folder name and click <b>"Link to folder"</b> to link them, plus the samples, under "Similar photos" at the root (the originals don't move), or click <b>"Delete selected"</b>. If you searched a folder on this computer, choose a DMS folder under "Import into" and click <b>"Import into DMS"</b>; 📂 shows a photo in Finder/Explorer.</li>
+            </ol>
+            <p><b>Group the similar photos in a folder</b></p>
+            <ol class="steps">
+              <li>Click <b>"Find near-duplicates"</b>, then, without checking any photos, <b>"Group similar photos in a folder…"</b>. Pick the folder and mode and click <b>"Group"</b>.</li>
+              <li>Each group marks the recommended photo to keep with a <b>★</b>. Click <b>"Select all except recommended (★)"</b> and delete them, or click <b>"Mark for review"</b> to put the groups under "Suspected duplicates" for later.</li>
+            </ol>
+            <div class="callout tip">
+              <span class="callout-label">Tip</span>
+              The first search of a big folder is slow, and you can click "Stop" at any time; photos already analyzed are remembered, so the next search is much faster. If grouping chains many photos into one big group, raise the threshold. Up to 20,000 photos can be grouped at once.
+            </div>
+          </div>
         </div>
       </section>
 
@@ -2576,7 +2624,7 @@
             </ol>
             <p><b>Form templates:</b> tick <b>"Add online form"</b> and pick a template, or click <b>"Edit templates…"</b>. Each template has a name (also its Google Sheet tab and local Excel file name), a form heading, an optional note and the submit button text. Field types are Text, Long text, Date, Phone, Email, Number, Yes / No and Choice list; fields can be Required, dragged to reorder, or added in bulk with "Add several (one per line)".</p>
             <p><b>Own Google Sheet (optional):</b> to keep one association's or event's entries in a sheet of its own, paste another deployed script's Web app URL into the template, click Test, then Save.</p>
-            <p><b>Voice input:</b> Text, Long text, Number, Phone and Email fields have a 🎤 button, so visitors can speak English or Chinese instead of typing, on a computer or in Safari on iPhone (choose the language at the top of the form; allow the microphone the first time). Browsers without voice recognition show a keyboard-dictation hint instead.</p>
+            <p><b>Voice input:</b> Text, Long text, Number, Phone and Email fields have a 🎤 button, so visitors can speak English or Chinese instead of typing, on a computer or in Safari on iPhone (choose the language at the top of the form; allow the microphone the first time). Browsers without voice recognition show a keyboard-dictation hint instead. Inside apps such as WeChat or Facebook the 🎤 is hidden: use the 🎤 on the phone's keyboard, or open the page in Safari or Chrome (in WeChat, tap ⋯ at the top right).</p>
             <p><b>Getting the entries:</b> at the top of the Side by Side mode's left panel (under Select all / Clear) click <b>"Get online form entries → Excel"</b>. New entries are appended to "&lt;template name&gt;.xlsx" (bookings.xlsx for the house-booking form) in the DMS folder holding that page's document.</p>
             <div class="callout note">
               <span class="callout-label">Notes</span>
@@ -2842,7 +2890,7 @@
 
       <footer>
         <span>DMS.app — User Manual</span>
-        <span>Written for first-time users, compiled against the current release · rev. 2026-12-10</span>
+        <span>Written for first-time users, compiled against the current release · rev. 2026-12-16</span>
       </footer>
 
     </main>
@@ -2978,7 +3026,8 @@
     ['表单','预订','登记','form','forms','booking','bookings','registration','google 表格','google sheet','apps script'],
     ['excel','xlsx','表格','spreadsheet'],
     ['合并','combine','merge'],
-    ['重复','相似','duplicate','duplicates','similar'],
+    ['重复','相似','样本','分组','duplicate','duplicates','similar','sample','group'],
+    ['复制','剪贴板','粘贴','copy','clipboard','paste'],
     ['安装','install','installation','setup'],
     ['退出','关闭','quit','exit'],
     ['语言','language','chinese','english'],
