@@ -698,7 +698,7 @@
             </ol>
             <div class="callout note">
               <span class="callout-label">“最近删除”里的照片不会被导入</span>
-              手机“最近删除”相册（30 天内可恢复）里的照片和视频，文件其实仍留在手机存储中；DMS 会读取手机的照片数据库把它们排除。如果读取不到该数据库，则退回到旧行为（会包含这些照片）。如果手机开启了“优化 iPhone 储存空间”，较早照片的原图只保存在 iCloud 里，手机上只剩缩略图，无法通过数据线导入。DMS 会在“手机上共有 N 个照片/视频”下方用黄色提示列出有多少张照片、多少个视频只在 iCloud 上（全部都在手机上时不显示）。要导入它们：在 iPhone 上打开 设置 → 照片，选“下载并保留原件”，等手机下载完（需要足够的空间，最好连 Wi-Fi 并充电）后重新连接导入；或者用 Mac 的“照片”App 从 iCloud 下载原件后导出到文件夹，再用“上传文件夹”导入。
+              手机“最近删除”相册（30 天内可恢复）里的照片和视频，文件其实仍留在手机存储中；DMS 会读取手机的照片数据库把它们排除。如果读取不到该数据库，则退回到旧行为（会包含这些照片）。如果手机开启了“优化 iPhone 储存空间”，较早照片的原图只保存在 iCloud 里，手机上只剩缩略图，无法通过数据线导入。DMS 会在“手机上共有 N 个照片/视频”下方用黄色提示列出有多少张照片、多少个视频只在 iCloud 上（全部都在手机上时不显示）。取回这些原图的方法见 4.18。
             </div>
             <p><b>自己挑选（像“照片”App 一样）：</b>选“自己挑选”后，窗口以缩略图显示手机里的照片和视频，最新的在前、按日期分组。单击选中（出现橙色勾），再单击取消；按住鼠标拖过多张可连续选中；按住 Shift 单击可选中一段；日期旁的“选择”可选中当天全部；顶部有“全选 / 选所有新的 / 全不选”。“小 / 中 / 大”可调整缩略图大小。视频带“视频”标记，以前导入过的带绿色“已导入”标记。选好后点“导入”，只导入选中的项目。</p>
             <p><b>PDF 和其他文件（Wi-Fi）：</b>iPhone 的“文件”App 和 iCloud 云盘无法通过数据线读取，所以这个标签页使用链接。先在窗口顶部选择手机的连接方式：<b>同一 Wi-Fi</b>（速度快，手机和电脑必须在同一个 Wi-Fi 网络）或<b>任何网络</b>（互联网隧道，手机可用蜂窝数据或其他 Wi-Fi；首次生成二维码约需 15 秒启动隧道，若启动失败会自动退回 Wi-Fi 链接）。然后选好目标文件夹，用 iPhone 相机扫描窗口里的二维码，点“选择文件”选取 PDF 等文件，再点“Upload”，文件就会进入所选文件夹。</p>
@@ -740,6 +740,59 @@
               <li><b>Mac</b>：“发短信”通过“信息”App 直接发出（iPhone 需在“信息”里与这台 Mac 关联）；“发邮件”使用邮件（SMTP）设置，没设置时改用“邮件”App。</li>
               <li><b>Windows</b>：Windows 电脑不能直接发短信。只有装了微软“手机连接（Phone Link）”（Windows 11）、已与手机配对、并设为短信默认应用（设置 → 应用 → 默认应用 → 搜索“SMS”→ Phone Link）时，“发短信”才会打开填好的短信，由你点“发送”；否则 DMS 会提示无法发送。“发邮件”需要先在“项目”菜单配置邮件（SMTP）。手机就在身边时，直接扫二维码最快。</li>
             </ul>
+          </div>
+
+          <div class="sub">
+            <h3>4.18 取回只在 iCloud 上的照片</h3>
+            <p>如果 iPhone 开了“优化 iPhone 储存空间”，较早照片的原图只保存在 iCloud 上，手机里只剩缩略图，用数据线导入时 DMS 会提示“另有 N 张照片只在 iCloud 上”。可以按下面任意一种方法把原图取回来：</p>
+            <p><b>方法一：让 iPhone 把原图全部下载回手机，再用数据线导入（手机空间足够时）</b></p>
+            <ol class="steps">
+              <li>在 iPhone 上打开【设置】→ 最上面的【你的名字】→【iCloud】→【照片】。</li>
+              <li>选择【下载并保留原件】。</li>
+              <li>让手机连上 Wi-Fi 并接上充电器，等它下载完。照片多的话可能要几个小时甚至一整天；打开“照片”App 拉到最底部可以看到进度。</li>
+              <li>下载完成后，用数据线连接电脑，在 DMS 里单击【在手机和电脑之间交换文件】→【照片和视频（USB 数据线）】导入。黄色提示消失，说明原图都已经在手机上了。</li>
+            </ol>
+            <div class="callout note">
+              <span class="callout-label">注意</span>
+              先在【设置】→【通用】→【iPhone 储存空间】里确认空间够用（可以看到“照片”实际占用多少、还剩多少可用空间）。空间不够时请用下面的方法。
+            </div>
+            <p><b>方法二：在 Mac 上用“照片”App 下载（推荐，照片多时最省事）</b></p>
+            <ol class="steps">
+              <li>在 Mac 上打开【照片】App，登录和 iPhone 相同的 Apple ID。</li>
+              <li>在菜单栏选【照片】→【设置】→【iCloud】，勾选【iCloud 照片】，再选【将原件下载到此 Mac】。</li>
+              <li>等待下载完成（窗口底部会显示进度，Mac 也需要足够的硬盘空间）。</li>
+              <li>选中要导出的照片（⌘A 全选），在菜单栏选【文件】→【导出】→【导出未修改的原件】，导出到一个新文件夹。</li>
+              <li>在 DMS 里选好目标文件夹，单击【上传文件夹】，选择刚才导出的文件夹。</li>
+            </ol>
+            <p><b>方法三：在 Windows 电脑上用“iCloud”App 下载</b></p>
+            <ol class="steps">
+              <li>打开 Microsoft Store，搜索并安装【iCloud】（苹果官方出品），用和 iPhone 相同的 Apple ID 登录。</li>
+              <li>勾选【照片】，在它旁边的【选项】里打开【iCloud 照片】，单击【完成】→【应用】。</li>
+              <li>打开“文件资源管理器”，左边会出现【iCloud 照片】。</li>
+              <li>选中要下载的照片或文件夹，右键单击，选【始终保留在此设备上】，等云朵图标变成绿色勾号，表示已下载到电脑上。</li>
+              <li>在 DMS 里单击【上传文件夹】，选择这些照片所在的文件夹。</li>
+            </ol>
+            <p><b>方法四：在网页上下载（适合少量照片）</b></p>
+            <ol class="steps">
+              <li>用电脑浏览器打开 icloud.com，登录 Apple ID，单击【照片】。</li>
+              <li>单击选中照片：按住 Shift 可连续多选，按住 ⌘（Mac）或 Ctrl（Windows）可逐张多选。</li>
+              <li>单击右上角的下载按钮；想要原始格式时，在下载按钮旁的“更多”选项里选【未修改的原件】。</li>
+              <li>一次最多下载 1000 张。下载得到的 zip 解压后，用 DMS 的【上传文件夹】导入。</li>
+            </ol>
+            <p><b>方法五：一次取回整个照片库（照片非常多时）</b></p>
+            <ol class="steps">
+              <li>打开 privacy.apple.com，登录 Apple ID。</li>
+              <li>选择【请求获取你的数据副本】，只勾选【iCloud 照片】，选择分卷大小后提交。</li>
+              <li>苹果整理好后会发邮件通知（一般需要几天）。按邮件里的链接下载 zip，解压后用 DMS 的【上传文件夹】导入。</li>
+            </ol>
+            <div class="callout tip">
+              <span class="callout-label">提示</span>
+              导入 DMS 后，照片同样会按拍摄日期和地点自动整理到文件夹。已经导入过的照片再导入一次时，DMS 会识别为重复文件，不会存两份。
+            </div>
+            <div class="callout tip">
+              <span class="callout-label">提示</span>
+              各菜单名称按目前 iOS、macOS 和 Windows 版 iCloud 的中文界面写成，系统版本不同时可能略有差异。
+            </div>
           </div>
         </div>
       </section>
@@ -2049,7 +2102,7 @@
             </ol>
             <div class="callout note">
               <span class="callout-label">Recently Deleted photos are not imported</span>
-              Photos and videos in the phone's Recently Deleted album (recoverable for 30 days) are still physically on the phone, so DMS reads the phone's Photos database to exclude them. If that database can't be read, the import falls back to the old behaviour and includes them. With Optimize iPhone Storage turned on, the originals of older photos live only in iCloud (the phone keeps just a preview), so they can't be copied over the cable. DMS shows an amber note under "N photos/videos found on the phone" saying how many photos and videos are only in iCloud (no note when everything is on the phone). To import them: on the iPhone open Settings → Photos and choose Download and Keep Originals, wait for the download to finish (it needs enough free space; keep the phone on Wi-Fi and charging), then reconnect and import; or download the originals from iCloud with the Photos app on a Mac, export them to a folder, and use Upload Folder.
+              Photos and videos in the phone's Recently Deleted album (recoverable for 30 days) are still physically on the phone, so DMS reads the phone's Photos database to exclude them. If that database can't be read, the import falls back to the old behaviour and includes them. With Optimize iPhone Storage turned on, the originals of older photos live only in iCloud (the phone keeps just a preview), so they can't be copied over the cable. DMS shows an amber note under "N photos/videos found on the phone" saying how many photos and videos are only in iCloud (no note when everything is on the phone). How to get these originals is explained in 4.18.
             </div>
             <p><b>Choose items (like the Photos app):</b> shows the phone's photos and videos as thumbnails, newest first and grouped by date. Click a thumbnail to select it (an orange tick appears), click again to deselect; press and drag across thumbnails to select many; Shift-click selects a range; “Select” next to a date selects the whole day; Select all / Select new ones / Clear are at the top. Small / Medium / Large changes the thumbnail size. Videos carry a “video” label and items imported before a green “done” label. Then click Import — only the selected items are imported.</p>
             <p><b>PDFs &amp; other files (Wi-Fi):</b> the iPhone's Files app and iCloud Drive can't be read over the cable, so this tab uses a link. At the top, choose how the phone connects: <b>Same Wi-Fi</b> (fast — phone and computer on the same Wi-Fi network) or <b>Any network</b> (an internet tunnel — the phone can use cellular data or a different Wi-Fi; the first QR code takes about 15 seconds while the tunnel starts, and if it can't start DMS falls back to the Wi-Fi link). Then pick the destination folder, scan the QR code in the window with the iPhone camera, tap Choose Files, pick your PDFs, then tap Upload — they arrive in the chosen folder.</p>
@@ -2091,6 +2144,59 @@
               <li><b>Mac</b>: “Text it” sends the message itself through the Messages app (your iPhone must be linked to the Mac in Messages); “Email it” uses your email (SMTP) settings, or the Mail app if those aren't set up.</li>
               <li><b>Windows</b>: Windows can't send a text by itself. “Text it” only works with Microsoft Phone Link (Windows 11) paired with your phone and set as the default SMS app (Settings → Apps → Default apps → search “SMS” → Phone Link) — it opens the message ready to go and you click Send. Otherwise DMS says so and sends nothing. “Email it” needs the email (SMTP) settings in the Project menu. If the phone is next to you, scanning the QR code is quickest.</li>
             </ul>
+          </div>
+
+          <div class="sub">
+            <h3>4.18 Getting back photos that are only in iCloud</h3>
+            <p>With Optimize iPhone Storage turned on, the originals of older photos are kept only in iCloud and the phone has just a preview, so a cable import shows &quot;Another N photos are only in iCloud&quot;. Use any one of these methods to get the originals:</p>
+            <p><b>Method 1: have the iPhone download all originals, then import over the cable (if the phone has room)</b></p>
+            <ol class="steps">
+              <li>On the iPhone open Settings → [your name] at the top → iCloud → Photos.</li>
+              <li>Choose Download and Keep Originals.</li>
+              <li>Keep the phone on Wi-Fi and charging until the download finishes. With many photos this can take hours or even a day; the progress shows at the bottom of the Photos app.</li>
+              <li>When it is done, connect the cable and in DMS click Exchange files between phone and computer → Photos &amp; videos (USB cable). If the amber note is gone, every original is on the phone.</li>
+            </ol>
+            <div class="callout note">
+              <span class="callout-label">Note</span>
+              First check there is enough room in Settings → General → iPhone Storage (it shows how much Photos uses and how much is free). If not, use one of the methods below.
+            </div>
+            <p><b>Method 2: download with the Photos app on a Mac (recommended for large libraries)</b></p>
+            <ol class="steps">
+              <li>On the Mac open the Photos app, signed in with the same Apple ID as the iPhone.</li>
+              <li>Choose Photos → Settings → iCloud in the menu bar, tick iCloud Photos and choose Download Originals to this Mac.</li>
+              <li>Wait for the download to finish (progress shows at the bottom of the window; the Mac needs enough disk space too).</li>
+              <li>Select the photos to export (⌘A selects all), choose File → Export → Export Unmodified Original, and export them to a new folder.</li>
+              <li>In DMS pick the destination folder, click Upload Folder and choose the folder you just exported.</li>
+            </ol>
+            <p><b>Method 3: download with the iCloud app on a Windows PC</b></p>
+            <ol class="steps">
+              <li>Open the Microsoft Store, install iCloud (by Apple) and sign in with the same Apple ID as the iPhone.</li>
+              <li>Tick Photos, turn on iCloud Photos under Options next to it, then click Done → Apply.</li>
+              <li>Open File Explorer; iCloud Photos appears on the left.</li>
+              <li>Select the photos or folders to download, right-click and choose Always keep on this device; when the cloud icon turns into a green tick they are on the PC.</li>
+              <li>In DMS click Upload Folder and choose the folder that holds those photos.</li>
+            </ol>
+            <p><b>Method 4: download from the web (for a few photos)</b></p>
+            <ol class="steps">
+              <li>Open icloud.com in a browser on the computer, sign in and click Photos.</li>
+              <li>Click to select photos: hold Shift to select a range, or ⌘ (Mac) / Ctrl (Windows) to pick one by one.</li>
+              <li>Click the download button at the top right; for the original format, choose Unmodified Originals from the &quot;more&quot; options next to it.</li>
+              <li>Up to 1,000 photos can be downloaded at a time. Unzip the download and import it with Upload Folder in DMS.</li>
+            </ol>
+            <p><b>Method 5: get the whole library at once (very large libraries)</b></p>
+            <ol class="steps">
+              <li>Open privacy.apple.com and sign in with your Apple ID.</li>
+              <li>Choose Request a copy of your data, tick only iCloud Photos, pick a file size and submit.</li>
+              <li>Apple emails you when it is ready (usually within a few days). Download the zip files from the link, unzip them and import with Upload Folder in DMS.</li>
+            </ol>
+            <div class="callout tip">
+              <span class="callout-label">Tip</span>
+              Once in DMS, the photos are sorted into date and location folders just like a cable import. Photos imported before are recognized as duplicates and not stored twice.
+            </div>
+            <div class="callout tip">
+              <span class="callout-label">Tip</span>
+              Menu names follow the current iOS, macOS and iCloud for Windows; they may differ slightly between system versions.
+            </div>
           </div>
         </div>
       </section>
