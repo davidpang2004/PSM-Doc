@@ -264,8 +264,8 @@
       <a class="dl-btn secondary" href="https://github.com/davidpang2004/PMS-002/releases">查看全部历史版本</a>
     </div>
     <div class="dl-row">
-      <a class="dl-btn secondary" href="DMS_User_Manual-261221-CN.pdf">下载中文手册 PDF <span class="sub">DMS_User_Manual-261221-CN.pdf</span></a>
-      <a class="dl-btn secondary" href="DMS_User_Manual-261221-EN.pdf">下载英文手册 PDF <span class="sub">DMS_User_Manual-261221-EN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261222-CN.pdf">下载中文手册 PDF <span class="sub">DMS_User_Manual-261222-CN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261222-EN.pdf">下载英文手册 PDF <span class="sub">DMS_User_Manual-261222-EN.pdf</span></a>
     </div>
   </div>
 
@@ -1517,6 +1517,29 @@
               合并是把另一个项目"拼"进当前项目，操作前建议先按第 14 章导出一份当前项目的完整备份，以防合并结果不是预期的样子。
             </div>
           </div>
+
+          <div class="sub">
+            <h3>17.4 把项目搬到另一个位置或另一个硬盘</h3>
+            <p>单击顶部的存储路径按钮，打开"更改存储位置"对话框，输入新的文件夹路径后保存。DMS 会根据新位置自动选择做法：</p>
+            <ul>
+              <li><b>已有 DMS 数据的文件夹</b>：直接切换过去，显示那个文件夹里的项目；当前项目原封不动留在原处。</li>
+              <li><b>同一个硬盘上的空文件夹</b>：把整个项目文件夹直接改名搬过去，几乎瞬间完成。</li>
+              <li><b>另一个硬盘上的空文件夹</b>（例如 C: → D:，或 Mac 的外接硬盘）：在后台把整个项目（全部文档、照片和缓存）复制过去，原来的项目保留不动，复制并核对无误后才自动切换。</li>
+            </ul>
+            <ol class="steps">
+              <li>出现"新位置在另一个磁盘上"的提示时，单击"确定"开始复制。</li>
+              <li>对话框下方显示进度：清点文件 → 复制（进度条、已复制文件数和大小）→ 复查复制期间有变动的文件 → 核对结果。开始前会先检查目标硬盘空间是否足够。</li>
+              <li>完成后 DMS 自动切换到新位置，并提示原来的项目仍在哪里。确认新位置一切正常后，如不再需要，可以自己删除原来的文件夹——DMS 不会替您删除。</li>
+            </ol>
+            <div class="callout tip">
+              <span class="callout-label">中途停下也没关系</span>
+              可以随时单击"停止复制"。停止、出错（复制失败的文件会列出名字）或中途关闭 DMS 时，DMS 仍然使用原来的项目，不会切换到一个缺文件的半成品。已复制的文件保留在目标文件夹里，单击"继续复制"（或重新选择同一个目标文件夹）会跳过已复制好的文件，从中断处接着复制。
+            </div>
+            <div class="callout note">
+              <span class="callout-label">照片很多时</span>
+              几十万张照片可能需要复制几个小时，请保持 DMS 打开，期间尽量不要上传、删除或修改文档。目标文件夹必须是空的（或上次没复制完的那个）；如果里面已有别的 DMS 项目，DMS 只会切换过去，不会覆盖它。
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1593,8 +1616,8 @@
       <a class="dl-btn secondary" href="https://github.com/davidpang2004/PMS-002/releases">See all past releases</a>
     </div>
     <div class="dl-row">
-      <a class="dl-btn secondary" href="DMS_User_Manual-261221-CN.pdf">Download Manual PDF (Chinese) <span class="sub">DMS_User_Manual-261221-CN.pdf</span></a>
-      <a class="dl-btn secondary" href="DMS_User_Manual-261221-EN.pdf">Download Manual PDF (English) <span class="sub">DMS_User_Manual-261221-EN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261222-CN.pdf">Download Manual PDF (Chinese) <span class="sub">DMS_User_Manual-261222-CN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261222-EN.pdf">Download Manual PDF (English) <span class="sub">DMS_User_Manual-261222-EN.pdf</span></a>
     </div>
   </div>
 
@@ -2845,6 +2868,29 @@
               Combining folds another project into this one — export a full backup of the current project (Chapter 14) beforehand in case the result isn't quite what you expected.
             </div>
           </div>
+
+          <div class="sub">
+            <h3>17.4 Moving the project to another folder or drive</h3>
+            <p>Click the storage path button in the top toolbar to open the "Change storage location" dialog, type the new folder path and save. DMS picks the right approach for the new location:</p>
+            <ul>
+              <li><b>A folder that already has DMS data</b>: switches to it and shows that folder's project; the current project stays untouched where it is.</li>
+              <li><b>An empty folder on the same drive</b>: renames (moves) the whole project folder there — almost instant.</li>
+              <li><b>An empty folder on another drive</b> (e.g. C: to D:, or an external drive on a Mac): copies the whole project (all documents, photos and caches) there in the background. The original is left as it is, and DMS switches only after the copy is finished and checked.</li>
+            </ul>
+            <ol class="steps">
+              <li>When the "The new location is on another drive" prompt appears, click OK to start copying.</li>
+              <li>Progress shows at the bottom of the dialog: counting files → copying (progress bar, files and size copied) → re-checking files changed during the copy → checking the copy. Free space on the target drive is checked first.</li>
+              <li>When it finishes, DMS switches to the new location and tells you where the original project still is. Once you have checked the new copy, you can delete the original folder yourself if you no longer need it — DMS never deletes it for you.</li>
+            </ol>
+            <div class="callout tip">
+              <span class="callout-label">Stopping part-way is safe</span>
+              Click "Stop copying" at any time. If the copy is stopped, fails (files that could not be copied are listed by name) or DMS is closed part-way, DMS keeps using the original project — you never end up switched to a half-copied project with missing files. Files already copied stay in the target folder; click "Resume copy" (or choose the same target folder again) and DMS skips them and carries on where it stopped.
+            </div>
+            <div class="callout note">
+              <span class="callout-label">Very large projects</span>
+              Hundreds of thousands of photos can take hours to copy; keep DMS open and avoid uploading, deleting or editing documents meanwhile. The target folder must be empty (or the unfinished folder from an earlier copy); if it already holds another DMS project, DMS only switches to it and never overwrites it.
+            </div>
+          </div>
         </div>
       </section>
 
@@ -3030,6 +3076,7 @@
     ['合并','combine','merge'],
     ['重复','相似','样本','分组','duplicate','duplicates','similar','sample','group'],
     ['复制','剪贴板','粘贴','copy','clipboard','paste'],
+    ['硬盘','磁盘','存储位置','搬家','换盘','drive','disk','storage','relocate'],
     ['安装','install','installation','setup'],
     ['退出','关闭','quit','exit'],
     ['语言','language','chinese','english'],
