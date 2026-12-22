@@ -698,7 +698,7 @@
             </ol>
             <div class="callout note">
               <span class="callout-label">“最近删除”里的照片不会被导入</span>
-              手机“最近删除”相册（30 天内可恢复）里的照片和视频，文件其实仍留在手机存储中；DMS 会读取手机的照片数据库把它们排除。如果读取不到该数据库，则退回到旧行为（会包含这些照片）。如果开启了“优化 iPhone 储存空间”，部分原图只在 iCloud 里，无法通过数据线导入。
+              手机“最近删除”相册（30 天内可恢复）里的照片和视频，文件其实仍留在手机存储中；DMS 会读取手机的照片数据库把它们排除。如果读取不到该数据库，则退回到旧行为（会包含这些照片）。如果手机开启了“优化 iPhone 储存空间”，较早照片的原图只保存在 iCloud 里，手机上只剩缩略图，无法通过数据线导入。DMS 会在“手机上共有 N 个照片/视频”下方用黄色提示列出有多少张照片、多少个视频只在 iCloud 上（全部都在手机上时不显示）。要导入它们：在 iPhone 上打开 设置 → 照片，选“下载并保留原件”，等手机下载完（需要足够的空间，最好连 Wi-Fi 并充电）后重新连接导入；或者用 Mac 的“照片”App 从 iCloud 下载原件后导出到文件夹，再用“上传文件夹”导入。
             </div>
             <p><b>自己挑选（像“照片”App 一样）：</b>选“自己挑选”后，窗口以缩略图显示手机里的照片和视频，最新的在前、按日期分组。单击选中（出现橙色勾），再单击取消；按住鼠标拖过多张可连续选中；按住 Shift 单击可选中一段；日期旁的“选择”可选中当天全部；顶部有“全选 / 选所有新的 / 全不选”。“小 / 中 / 大”可调整缩略图大小。视频带“视频”标记，以前导入过的带绿色“已导入”标记。选好后点“导入”，只导入选中的项目。</p>
             <p><b>PDF 和其他文件（Wi-Fi）：</b>iPhone 的“文件”App 和 iCloud 云盘无法通过数据线读取，所以这个标签页使用链接。先在窗口顶部选择手机的连接方式：<b>同一 Wi-Fi</b>（速度快，手机和电脑必须在同一个 Wi-Fi 网络）或<b>任何网络</b>（互联网隧道，手机可用蜂窝数据或其他 Wi-Fi；首次生成二维码约需 15 秒启动隧道，若启动失败会自动退回 Wi-Fi 链接）。然后选好目标文件夹，用 iPhone 相机扫描窗口里的二维码，点“选择文件”选取 PDF 等文件，再点“Upload”，文件就会进入所选文件夹。</p>
@@ -2049,7 +2049,7 @@
             </ol>
             <div class="callout note">
               <span class="callout-label">Recently Deleted photos are not imported</span>
-              Photos and videos in the phone's Recently Deleted album (recoverable for 30 days) are still physically on the phone, so DMS reads the phone's Photos database to exclude them. If that database can't be read, the import falls back to the old behaviour and includes them. With Optimize iPhone Storage on, some originals live only in iCloud and can't be copied over the cable.
+              Photos and videos in the phone's Recently Deleted album (recoverable for 30 days) are still physically on the phone, so DMS reads the phone's Photos database to exclude them. If that database can't be read, the import falls back to the old behaviour and includes them. With Optimize iPhone Storage turned on, the originals of older photos live only in iCloud (the phone keeps just a preview), so they can't be copied over the cable. DMS shows an amber note under "N photos/videos found on the phone" saying how many photos and videos are only in iCloud (no note when everything is on the phone). To import them: on the iPhone open Settings → Photos and choose Download and Keep Originals, wait for the download to finish (it needs enough free space; keep the phone on Wi-Fi and charging), then reconnect and import; or download the originals from iCloud with the Photos app on a Mac, export them to a folder, and use Upload Folder.
             </div>
             <p><b>Choose items (like the Photos app):</b> shows the phone's photos and videos as thumbnails, newest first and grouped by date. Click a thumbnail to select it (an orange tick appears), click again to deselect; press and drag across thumbnails to select many; Shift-click selects a range; “Select” next to a date selects the whole day; Select all / Select new ones / Clear are at the top. Small / Medium / Large changes the thumbnail size. Videos carry a “video” label and items imported before a green “done” label. Then click Import — only the selected items are imported.</p>
             <p><b>PDFs &amp; other files (Wi-Fi):</b> the iPhone's Files app and iCloud Drive can't be read over the cable, so this tab uses a link. At the top, choose how the phone connects: <b>Same Wi-Fi</b> (fast — phone and computer on the same Wi-Fi network) or <b>Any network</b> (an internet tunnel — the phone can use cellular data or a different Wi-Fi; the first QR code takes about 15 seconds while the tunnel starts, and if it can't start DMS falls back to the Wi-Fi link). Then pick the destination folder, scan the QR code in the window with the iPhone camera, tap Choose Files, pick your PDFs, then tap Upload — they arrive in the chosen folder.</p>
@@ -3077,6 +3077,7 @@
     ['重复','相似','样本','分组','duplicate','duplicates','similar','sample','group'],
     ['复制','剪贴板','粘贴','copy','clipboard','paste'],
     ['硬盘','磁盘','存储位置','搬家','换盘','drive','disk','storage','relocate'],
+    ['原件','原图','优化','储存空间','original','originals','optimize'],
     ['安装','install','installation','setup'],
     ['退出','关闭','quit','exit'],
     ['语言','language','chinese','english'],
