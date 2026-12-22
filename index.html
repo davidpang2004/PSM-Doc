@@ -1348,11 +1348,23 @@
               <li>点 部署 → 新建部署 → 齿轮选"Web 应用"；执行身份"我"，谁有权访问"任何人"；点 部署 并授权（出现"Google 未验证此应用"时点 高级 → 转至…）。</li>
               <li>复制以 <span class="mono">https://script.google.com/</span> 开头的 Web 应用网址，粘贴到 DMS，点 <b>"保存并测试"</b>，显示"连接成功"即完成。</li>
             </ol>
-            <p><b>表单模板：</b>勾选 <b>"加入在线表单"</b> 后选择一个模板，或点 <b>"编辑模板…"</b>。每个模板有自己的名称（也是 Google 表格的标签名和本地 Excel 文件名）、表单标题、可选说明文字和提交按钮文字；字段类型有文字、多行文字、日期、电话、邮箱、数字、是/否、下拉选择，可设为必填，可拖动排序，也可"批量添加（每行一项）"一次粘贴一整列。</p>
+            <p><b>表单模板：</b>勾选 <b>"加入在线表单"</b> 后选择一个模板，或点 <b>"编辑模板…"</b>。每个模板有自己的名称（也是 Google 表格的标签名和本地 Excel 文件名）、表单标题、可选说明文字和提交按钮文字；字段类型有文字、多行文字、日期、电话、邮箱、数字、是/否、下拉选择、照片 / PDF（见下面“照片和 PDF 字段”），可设为必填，可拖动排序，也可"批量添加（每行一项）"一次粘贴一整列。</p>
             <p><b>单独的 Google 表格（可选）：</b>想让某个协会或活动的资料存进自己的表格，可在模板中填入另一个已部署脚本的 Web 应用网址，点"测试"再保存。</p>
             <p><b>语音输入：</b>文字、多行文字、数字、电话、邮箱字段旁有 🎤 按钮，访客可在电脑或 iPhone Safari 上用英文或中文说话填写（表单顶部选择语言，第一次需允许麦克风）。不支持语音识别的浏览器会改为提示使用键盘听写。在微信、Facebook 等应用内打开时不显示 🎤，请用手机键盘上的 🎤，或改用 Safari、Chrome 打开（微信：点右上角 ⋯）。</p>
             <p><b>不同照片用不同表单：</b>窗口里选的模板是每一页的默认表单。勾选一次"网页"和"加入在线表单"后点"取消"，左边列表里每个文件夹旁、每张已勾选的照片旁都会出现表单下拉框（一开始是"沿用：&lt;表单名&gt;"）。给文件夹选的表单，它和所有子文件夹里的照片都会用，除非子文件夹或照片自己另选；在照片旁选一个表单或"不加表单"，就只改这一页。自己另选过的下拉框带橙色边框，选择会被记住。再点"生成并排手册"时，窗口会显示每种表单各有几页。</p>
             <p><b>取回资料：</b>在"并排（照片 + 描述）"模式左侧面板上方（"全选/清除"下面）点 <b>"取回在线表单资料 → Excel"</b>，新提交的资料会追加写入"模板名称.xlsx"（房屋预订为 bookings.xlsx），放在该网页对应文档所在的 DMS 文件夹里。每次取回之前，DMS 会先把现有的 Excel 复制一份到该文件夹下的"Backup Excel"子文件夹，文件名如 <span class="mono">bookings-26-12-21-0001.xlsx</span>（编号一直往上加），随时可以找回以前的版本。</p>
+            <p><b>照片和 PDF 字段：</b>表单可以让访客上传照片和 PDF（例如现场照片、证件、收据），DMS 取回资料时会把文件一起下载，并在 Excel 里显示缩略图：</p>
+            <ol class="steps">
+              <li>在【编辑模板…】里添加一个字段，类型选【照片 / PDF】，可设置【最多文件数】（1–10，默认 5）；也可设为必填。字段名里有“照片”“附件”“PDF”等词时，批量添加会自动选这个类型。</li>
+              <li>重新生成网页并发布。访客在表单里点【📎 添加照片或 PDF】，选好的文件会显示预览，点 ✕ 可删掉；照片会在手机或电脑上先自动压缩（最长边 1600 像素），PDF 每个最大 10 MB。</li>
+              <li>访客提交后，文件保存在您自己的 Google 云端硬盘里的“DMS form files / 表单名”文件夹；Google 表格对应那一格列出文件名，每个文件名都是链接，点一下就在云端硬盘里打开。</li>
+              <li>在 DMS 里点【取回在线表单资料 → Excel】：文件会下载到网页所在 DMS 文件夹下的“Form files”子文件夹，成为正式文档；Excel 里照片那一列显示每个文件的缩略图（PDF 显示第一页），旁边的“字段名 (files)”列写着文件名，点击可打开第一个文件。</li>
+            </ol>
+            <div class="callout note">
+              <span class="callout-label">需要新版脚本</span>
+              需要新版表格脚本（v3）：在【连接设置】里复制新代码，粘贴覆盖旧代码，然后 部署 → 管理部署 → ✏️ 编辑 → 版本选“新版本” → 部署。这次 Google 会要求授权访问云端硬盘，请点【允许】。脚本还是旧版时，DMS 取回资料时会提醒；访客会看到“已提交，但照片没有保存”。
+            </div>
+            <ul><li>照片 / PDF 字段只能用 Google 表格方式：自动建立的 Google 表单不能收文件（Google 要求访客登录）。有照片字段的模板会优先用默认 Google 表格；如果只能用 Google 表单，网页上不显示这个字段。</li><li>已经取回过的文件不会重复下载。某条资料的文件暂时下载不了时，这条资料先不写进 Excel，下次取回时会再试。</li></ul>
             <div class="callout note">
               <span class="callout-label">说明</span>
               只追加新资料，不会覆盖您在 Excel 里自己改过的内容。设置或修改模板后，要勾选"加入在线表单"重新生成并再次发布，旧网页才会带上新表单。以后若提示"脚本是旧版"，复制新代码覆盖后在 Apps Script 中 部署 → 管理部署 → ✏️ 编辑 → 版本选"新版本" → 部署，网址不变。
@@ -2752,11 +2764,23 @@
               <li>Click Deploy → New deployment → gear icon → "Web app"; Execute as: Me; Who has access: Anyone; click Deploy and authorize (if you see "Google hasn't verified this app", click Advanced → Go to …).</li>
               <li>Copy the Web app URL (starts with <span class="mono">https://script.google.com/</span>), paste it into DMS and click <b>"Save &amp; test"</b>. "Connected!" means you're done.</li>
             </ol>
-            <p><b>Form templates:</b> tick <b>"Add online form"</b> and pick a template, or click <b>"Edit templates…"</b>. Each template has a name (also its Google Sheet tab and local Excel file name), a form heading, an optional note and the submit button text. Field types are Text, Long text, Date, Phone, Email, Number, Yes / No and Choice list; fields can be Required, dragged to reorder, or added in bulk with "Add several (one per line)".</p>
+            <p><b>Form templates:</b> tick <b>"Add online form"</b> and pick a template, or click <b>"Edit templates…"</b>. Each template has a name (also its Google Sheet tab and local Excel file name), a form heading, an optional note and the submit button text. Field types are Text, Long text, Date, Phone, Email, Number, Yes / No, Choice list and Photos / PDF (see "Photo and PDF fields" below); fields can be Required, dragged to reorder, or added in bulk with "Add several (one per line)".</p>
             <p><b>Own Google Sheet (optional):</b> to keep one association's or event's entries in a sheet of its own, paste another deployed script's Web app URL into the template, click Test, then Save.</p>
             <p><b>Voice input:</b> Text, Long text, Number, Phone and Email fields have a 🎤 button, so visitors can speak English or Chinese instead of typing, on a computer or in Safari on iPhone (choose the language at the top of the form; allow the microphone the first time). Browsers without voice recognition show a keyboard-dictation hint instead. Inside apps such as WeChat or Facebook the 🎤 is hidden: use the 🎤 on the phone's keyboard, or open the page in Safari or Chrome (in WeChat, tap ⋯ at the top right).</p>
             <p><b>A different form on different photos:</b> the template chosen in the window is the default form for every page. Tick "Web page" and "Add online form" once, then click Cancel: each folder and each ticked photo in the list on the left gets a form pull-down (starting as "Same as above: &lt;form&gt;"). A folder's choice applies to every photo in it and its subfolders, unless a subfolder or photo chooses otherwise; choose a form, or "No form", next to a photo to change just that page. Pull-downs with their own choice are outlined in orange, and the choices are remembered. When you click "Generate Side by Side" again, the window shows how many pages get each form.</p>
             <p><b>Getting the entries:</b> at the top of the Side by Side mode's left panel (under Select all / Clear) click <b>"Get online form entries → Excel"</b>. New entries are appended to "&lt;template name&gt;.xlsx" (bookings.xlsx for the house-booking form) in the DMS folder holding that page's document. Before each pull, DMS first copies the existing Excel into a "Backup Excel" subfolder of that folder, named like <span class="mono">bookings-26-12-21-0001.xlsx</span> (the number keeps counting up), so you can always go back to an earlier version.</p>
+            <p><b>Photo and PDF fields:</b> A form can let visitors attach photos and PDFs (site photos, IDs, receipts…). When DMS pulls the entries it downloads the files too and shows thumbnails in the Excel:</p>
+            <ol class="steps">
+              <li>In Edit templates…, add a field and set its type to Photos / PDF; set Max files (1–10, default 5) and Required if you like. Field names containing words like &quot;photo&quot;, &quot;attachment&quot; or &quot;PDF&quot; get this type automatically when added in bulk.</li>
+              <li>Regenerate and publish the web page. Visitors click &quot;📎 Add photos / PDF&quot;, see a preview of each file and can remove one with ✕. Photos are shrunk on the phone or computer first (longest side 1600 pixels); PDFs can be up to 10 MB each.</li>
+              <li>When a visitor submits, the files are saved in your own Google Drive, in &quot;DMS form files / &lt;form name&gt;&quot;. The matching cell in the Google Sheet lists the file names, each one a link that opens the file in Google Drive.</li>
+              <li>In DMS click Get online form entries → Excel: the files are downloaded into a &quot;Form files&quot; subfolder of the page&#x27;s DMS folder as normal documents. In the Excel, that field&#x27;s column shows a thumbnail of each file (a PDF shows its first page), and a &quot;&lt;field&gt; (files)&quot; column next to it lists the file names, linked to the first file.</li>
+            </ol>
+            <div class="callout note">
+              <span class="callout-label">New script needed</span>
+              This needs the new sheet script (v3): copy the new code in Connection settings, paste it over the old code, then Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy. This time Google asks for access to your Google Drive; click Allow. While the script is still old, DMS warns you when pulling entries, and visitors see &quot;Submitted, but the photos could not be saved&quot;.
+            </div>
+            <ul><li>Photos / PDF fields only work with the Google Sheet route: an automatic Google Form can&#x27;t take files (Google makes visitors sign in). A template with a photo field uses the default Google Sheet; if only a Google Form is available, the page hides the field.</li><li>Files already pulled are never downloaded again. If an entry&#x27;s files can&#x27;t be downloaded yet, that entry is left out of the Excel for now and tried again on the next pull.</li></ul>
             <div class="callout note">
               <span class="callout-label">Notes</span>
               Only new entries are appended; your own edits in the workbook are kept. After setting up or changing a template, regenerate with "Add online form" ticked and publish again — older pages don't get the new form on their own. If DMS later says the script is old, paste the new code over it, then in Apps Script choose Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy; the URL stays the same.
@@ -3184,6 +3208,7 @@
     ['复制','剪贴板','粘贴','copy','clipboard','paste'],
     ['硬盘','磁盘','存储位置','搬家','换盘','drive','disk','storage','relocate'],
     ['原件','原图','优化','储存空间','original','originals','optimize'],
+    ['附件','上传照片','照片字段','attachment','attach','upload'],
     ['安装','install','installation','setup'],
     ['退出','关闭','quit','exit'],
     ['语言','language','chinese','english'],
