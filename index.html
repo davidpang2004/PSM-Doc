@@ -253,7 +253,7 @@
       <p class="tb-sub">DMS 是一款运行在您自己电脑上的文档与照片管理系统。它把您硬盘上的真实文件，组织成一棵可以随意展开、搜索的文件夹树，全部通过浏览器操作，不上传到任何云端服务器。本手册假定您此前从未使用过 DMS，会从"如何安装"开始，逐步讲到每一项功能的具体点击步骤。</p>
     </div>
     <div class="tb-fields">
-      <div class="tb-field"><div class="tb-field-label disp">文档</div><div class="tb-field-value mono">用户手册 · 2026-12-16</div></div>
+      <div class="tb-field"><div class="tb-field-label disp">文档</div><div class="tb-field-value mono">用户手册 · 2026-12-21</div></div>
       <div class="tb-field"><div class="tb-field-label disp">适用对象</div><div class="tb-field-value mono">完全没用过 DMS 的新用户</div></div>
       <div class="tb-field"><div class="tb-field-label disp">支持平台</div><div class="tb-field-value mono">macOS · Windows</div></div>
       <div class="tb-field"><div class="tb-field-label disp">章节</div><div class="tb-field-value mono">01–17 + 常见问题</div></div>
@@ -264,8 +264,8 @@
       <a class="dl-btn secondary" href="https://github.com/davidpang2004/PMS-002/releases">查看全部历史版本</a>
     </div>
     <div class="dl-row">
-      <a class="dl-btn secondary" href="DMS_User_Manual-261216-CN.pdf">下载中文手册 PDF <span class="sub">DMS_User_Manual-261216-CN.pdf</span></a>
-      <a class="dl-btn secondary" href="DMS_User_Manual-261216-EN.pdf">下载英文手册 PDF <span class="sub">DMS_User_Manual-261216-EN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261221-CN.pdf">下载中文手册 PDF <span class="sub">DMS_User_Manual-261221-CN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261221-EN.pdf">下载英文手册 PDF <span class="sub">DMS_User_Manual-261221-EN.pdf</span></a>
     </div>
   </div>
 
@@ -1298,7 +1298,8 @@
             <p><b>表单模板：</b>勾选 <b>"加入在线表单"</b> 后选择一个模板，或点 <b>"编辑模板…"</b>。每个模板有自己的名称（也是 Google 表格的标签名和本地 Excel 文件名）、表单标题、可选说明文字和提交按钮文字；字段类型有文字、多行文字、日期、电话、邮箱、数字、是/否、下拉选择，可设为必填，可拖动排序，也可"批量添加（每行一项）"一次粘贴一整列。</p>
             <p><b>单独的 Google 表格（可选）：</b>想让某个协会或活动的资料存进自己的表格，可在模板中填入另一个已部署脚本的 Web 应用网址，点"测试"再保存。</p>
             <p><b>语音输入：</b>文字、多行文字、数字、电话、邮箱字段旁有 🎤 按钮，访客可在电脑或 iPhone Safari 上用英文或中文说话填写（表单顶部选择语言，第一次需允许麦克风）。不支持语音识别的浏览器会改为提示使用键盘听写。在微信、Facebook 等应用内打开时不显示 🎤，请用手机键盘上的 🎤，或改用 Safari、Chrome 打开（微信：点右上角 ⋯）。</p>
-            <p><b>取回资料：</b>在"并排（照片 + 描述）"模式左侧面板上方（"全选/清除"下面）点 <b>"取回在线表单资料 → Excel"</b>，新提交的资料会追加写入"模板名称.xlsx"（房屋预订为 bookings.xlsx），放在该网页对应文档所在的 DMS 文件夹里。</p>
+            <p><b>不同照片用不同表单：</b>窗口里选的模板是每一页的默认表单。勾选一次"网页"和"加入在线表单"后点"取消"，左边列表里每个文件夹旁、每张已勾选的照片旁都会出现表单下拉框（一开始是"沿用：&lt;表单名&gt;"）。给文件夹选的表单，它和所有子文件夹里的照片都会用，除非子文件夹或照片自己另选；在照片旁选一个表单或"不加表单"，就只改这一页。自己另选过的下拉框带橙色边框，选择会被记住。再点"生成并排手册"时，窗口会显示每种表单各有几页。</p>
+            <p><b>取回资料：</b>在"并排（照片 + 描述）"模式左侧面板上方（"全选/清除"下面）点 <b>"取回在线表单资料 → Excel"</b>，新提交的资料会追加写入"模板名称.xlsx"（房屋预订为 bookings.xlsx），放在该网页对应文档所在的 DMS 文件夹里。每次取回之前，DMS 会先把现有的 Excel 复制一份到该文件夹下的"Backup Excel"子文件夹，文件名如 <span class="mono">bookings-26-12-21-0001.xlsx</span>（编号一直往上加），随时可以找回以前的版本。</p>
             <div class="callout note">
               <span class="callout-label">说明</span>
               只追加新资料，不会覆盖您在 Excel 里自己改过的内容。设置或修改模板后，要勾选"加入在线表单"重新生成并再次发布，旧网页才会带上新表单。以后若提示"脚本是旧版"，复制新代码覆盖后在 Apps Script 中 部署 → 管理部署 → ✏️ 编辑 → 版本选"新版本" → 部署，网址不变。
@@ -1563,7 +1564,7 @@
 
       <footer>
         <span>DMS.app — 用户手册</span>
-        <span>面向零基础新用户编写，根据当前版本整理 · 2026-12-16</span>
+        <span>面向零基础新用户编写，根据当前版本整理 · 2026-12-21</span>
       </footer>
 
     </main>
@@ -1581,7 +1582,7 @@
       <p class="tb-sub">DMS is a document and photo management system that runs on your own computer. It organizes the real files on your hard drive into a folder tree you can browse and search, all through your web browser — nothing is uploaded to any cloud server. This manual assumes you have never used DMS before: it starts with "how do I install it" and walks through the exact clicks for every feature.</p>
     </div>
     <div class="tb-fields">
-      <div class="tb-field"><div class="tb-field-label disp">Document</div><div class="tb-field-value mono">User Manual — rev. 2026-12-16</div></div>
+      <div class="tb-field"><div class="tb-field-label disp">Document</div><div class="tb-field-value mono">User Manual — rev. 2026-12-21</div></div>
       <div class="tb-field"><div class="tb-field-label disp">Audience</div><div class="tb-field-value mono">First-time DMS users</div></div>
       <div class="tb-field"><div class="tb-field-label disp">Platforms</div><div class="tb-field-value mono">macOS · Windows</div></div>
       <div class="tb-field"><div class="tb-field-label disp">Chapters</div><div class="tb-field-value mono">01–17 + FAQ</div></div>
@@ -1592,8 +1593,8 @@
       <a class="dl-btn secondary" href="https://github.com/davidpang2004/PMS-002/releases">See all past releases</a>
     </div>
     <div class="dl-row">
-      <a class="dl-btn secondary" href="DMS_User_Manual-261216-CN.pdf">Download Manual PDF (Chinese) <span class="sub">DMS_User_Manual-261216-CN.pdf</span></a>
-      <a class="dl-btn secondary" href="DMS_User_Manual-261216-EN.pdf">Download Manual PDF (English) <span class="sub">DMS_User_Manual-261216-EN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261221-CN.pdf">Download Manual PDF (Chinese) <span class="sub">DMS_User_Manual-261221-CN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261221-EN.pdf">Download Manual PDF (English) <span class="sub">DMS_User_Manual-261221-EN.pdf</span></a>
     </div>
   </div>
 
@@ -2625,7 +2626,8 @@
             <p><b>Form templates:</b> tick <b>"Add online form"</b> and pick a template, or click <b>"Edit templates…"</b>. Each template has a name (also its Google Sheet tab and local Excel file name), a form heading, an optional note and the submit button text. Field types are Text, Long text, Date, Phone, Email, Number, Yes / No and Choice list; fields can be Required, dragged to reorder, or added in bulk with "Add several (one per line)".</p>
             <p><b>Own Google Sheet (optional):</b> to keep one association's or event's entries in a sheet of its own, paste another deployed script's Web app URL into the template, click Test, then Save.</p>
             <p><b>Voice input:</b> Text, Long text, Number, Phone and Email fields have a 🎤 button, so visitors can speak English or Chinese instead of typing, on a computer or in Safari on iPhone (choose the language at the top of the form; allow the microphone the first time). Browsers without voice recognition show a keyboard-dictation hint instead. Inside apps such as WeChat or Facebook the 🎤 is hidden: use the 🎤 on the phone's keyboard, or open the page in Safari or Chrome (in WeChat, tap ⋯ at the top right).</p>
-            <p><b>Getting the entries:</b> at the top of the Side by Side mode's left panel (under Select all / Clear) click <b>"Get online form entries → Excel"</b>. New entries are appended to "&lt;template name&gt;.xlsx" (bookings.xlsx for the house-booking form) in the DMS folder holding that page's document.</p>
+            <p><b>A different form on different photos:</b> the template chosen in the window is the default form for every page. Tick "Web page" and "Add online form" once, then click Cancel: each folder and each ticked photo in the list on the left gets a form pull-down (starting as "Same as above: &lt;form&gt;"). A folder's choice applies to every photo in it and its subfolders, unless a subfolder or photo chooses otherwise; choose a form, or "No form", next to a photo to change just that page. Pull-downs with their own choice are outlined in orange, and the choices are remembered. When you click "Generate Side by Side" again, the window shows how many pages get each form.</p>
+            <p><b>Getting the entries:</b> at the top of the Side by Side mode's left panel (under Select all / Clear) click <b>"Get online form entries → Excel"</b>. New entries are appended to "&lt;template name&gt;.xlsx" (bookings.xlsx for the house-booking form) in the DMS folder holding that page's document. Before each pull, DMS first copies the existing Excel into a "Backup Excel" subfolder of that folder, named like <span class="mono">bookings-26-12-21-0001.xlsx</span> (the number keeps counting up), so you can always go back to an earlier version.</p>
             <div class="callout note">
               <span class="callout-label">Notes</span>
               Only new entries are appended; your own edits in the workbook are kept. After setting up or changing a template, regenerate with "Add online form" ticked and publish again — older pages don't get the new form on their own. If DMS later says the script is old, paste the new code over it, then in Apps Script choose Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy; the URL stays the same.
@@ -2890,7 +2892,7 @@
 
       <footer>
         <span>DMS.app — User Manual</span>
-        <span>Written for first-time users, compiled against the current release · rev. 2026-12-16</span>
+        <span>Written for first-time users, compiled against the current release · rev. 2026-12-21</span>
       </footer>
 
     </main>
