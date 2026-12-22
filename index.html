@@ -1523,7 +1523,7 @@
             <p>单击顶部的存储路径按钮，打开"更改存储位置"对话框，输入新的文件夹路径后保存。DMS 会根据新位置自动选择做法：</p>
             <ul>
               <li><b>已有 DMS 数据的文件夹</b>：直接切换过去，显示那个文件夹里的项目；当前项目原封不动留在原处。</li>
-              <li><b>同一个硬盘上的空文件夹</b>：把整个项目文件夹直接改名搬过去，几乎瞬间完成。</li>
+              <li><b>同一个硬盘上的空文件夹</b>：把整个项目文件夹直接改名搬过去，几乎瞬间完成，原来的位置不再保留副本。如果无法改名（例如有文件正被别的程序占用，或没有权限），DMS 会提示“无法直接把项目文件夹改名到这个位置”，改用下面的后台复制。</li>
               <li><b>另一个硬盘上的空文件夹</b>（例如 C: → D:，或 Mac 的外接硬盘）：在后台把整个项目（全部文档、照片和缓存）复制过去，原来的项目保留不动，复制并核对无误后才自动切换。</li>
             </ul>
             <ol class="steps">
@@ -2874,7 +2874,7 @@
             <p>Click the storage path button in the top toolbar to open the "Change storage location" dialog, type the new folder path and save. DMS picks the right approach for the new location:</p>
             <ul>
               <li><b>A folder that already has DMS data</b>: switches to it and shows that folder's project; the current project stays untouched where it is.</li>
-              <li><b>An empty folder on the same drive</b>: renames (moves) the whole project folder there — almost instant.</li>
+              <li><b>An empty folder on the same drive</b>: renames (moves) the whole project folder there — almost instant; no copy is left at the old location. If the folder can't be renamed (for example a file is in use by another program, or permission is denied), DMS says “The project folder can't simply be renamed to this location” and uses the background copy below instead.</li>
               <li><b>An empty folder on another drive</b> (e.g. C: to D:, or an external drive on a Mac): copies the whole project (all documents, photos and caches) there in the background. The original is left as it is, and DMS switches only after the copy is finished and checked.</li>
             </ul>
             <ol class="steps">
