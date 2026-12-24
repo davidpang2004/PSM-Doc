@@ -264,8 +264,8 @@
       <a class="dl-btn secondary" href="https://github.com/davidpang2004/PMS-002/releases">查看全部历史版本</a>
     </div>
     <div class="dl-row">
-      <a class="dl-btn secondary" href="DMS_User_Manual-261222-CN.pdf">下载中文手册 PDF <span class="sub">DMS_User_Manual-261222-CN.pdf</span></a>
-      <a class="dl-btn secondary" href="DMS_User_Manual-261222-EN.pdf">下载英文手册 PDF <span class="sub">DMS_User_Manual-261222-EN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261223-CN.pdf">下载中文手册 PDF <span class="sub">DMS_User_Manual-261223-CN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261223-EN.pdf">下载英文手册 PDF <span class="sub">DMS_User_Manual-261223-EN.pdf</span></a>
     </div>
   </div>
 
@@ -1340,6 +1340,10 @@
               <li>显示"✓ 已用 Google 登录"即完成，下面的手动设置可以跳过。</li>
             </ol>
             <p>以后第一次用某个模板生成网页时，DMS 会在您的 Google 账号里为该模板自动建立并发布一个 Google 表单（每个模板一个，以后重复使用）。在 <span class="mono">forms.google.com</span> → 模板名称 →"回复"中可以看到所有提交的资料。如出现"Google 未验证此应用"，点 高级 → 转至 DMS；如显示"已屏蔽访问"，请让提供 DMS 的人把您的 Google 账号加为测试用户，或改用手动设置。</p>
+            <div class="callout note">
+              <span class="callout-label">只用一个 Google 表格</span>
+              如果已经连接了 Google 表格（下面的手动设置），DMS 一律把资料发到这个表格，不会再建 Google 表单，资料不会分散在几个地方，在表格里就能直接修改、删除。自动 Google 表单只在没有 Google 表格时才用。
+            </div>
             <p><b>或者：手动设置 Google 表格（约 5 分钟）：</b></p>
             <ol class="steps">
               <li>在并排对话框中选"网页"格式，点 <b>"先设置在线预订（一次性，约 5 分钟）"</b>。</li>
@@ -1362,12 +1366,25 @@
             </ol>
             <div class="callout note">
               <span class="callout-label">需要新版脚本</span>
-              需要新版表格脚本（v3）：在【连接设置】里复制新代码，粘贴覆盖旧代码，然后 部署 → 管理部署 → ✏️ 编辑 → 版本选“新版本” → 部署。这次 Google 会要求授权访问云端硬盘，请点【允许】。脚本还是旧版时，DMS 取回资料时会提醒；访客会看到“已提交，但照片没有保存”。
+              需要表格脚本 v3 或更新版本：在【连接设置】里点【一步一步更新脚本】（见下面“更新表格里的脚本”），第 4 步会带你授权脚本访问云端硬盘。脚本还是旧版或还没授权时，DMS 取回资料时会提醒；访客会看到“已提交，但照片没有保存”。
             </div>
             <ul><li>照片 / PDF 字段只能用 Google 表格方式：自动建立的 Google 表单不能收文件（Google 要求访客登录）。有照片字段的模板会优先用默认 Google 表格；如果只能用 Google 表单，网页上不显示这个字段。</li><li>已经取回过的文件不会重复下载。某条资料的文件暂时下载不了时，这条资料先不写进 Excel，下次取回时会再试。</li></ul>
+            <p><b>更新表格里的脚本（DMS 一步一步带你做）：</b>连接好以后，【连接设置】窗口最上面会显示“你的 Google 表格”：脚本是不是最新版本，以及【打开 Google 表格（查看、修改、删除资料）】按钮。脚本需要更新时，点【一步一步更新脚本】，按窗口里的 6 步做：</p>
+            <ol class="steps">
+              <li>【复制新代码】：新代码自动放进剪贴板。</li>
+              <li>打开正确的 Apps Script 项目：DMS 认得你的项目时，点按钮直接打开；否则按提示打开存资料的那张表格 → 扩展程序 → Apps Script。用窗口显示的部署 ID 核对打开的是不是对的项目（不要用 “Untitled project” 之类别的项目）。</li>
+              <li>在 Code.gs 里全选、粘贴、保存（Mac：⌘A、⌘V、⌘S；Windows：Ctrl+A、Ctrl+V、Ctrl+S）。</li>
+              <li>允许脚本使用云端硬盘（保存访客的照片 / PDF）：在代码上方工具栏“调试”右边的下拉菜单选 <span class="mono">authorizeDrive</span>，点 ▷ 运行；弹出窗口时点 Review permissions → 选你的账号 → Advanced → Go to …(unsafe) → Allow，执行日志显示 OK 即可。只需要做一次。</li>
+              <li>部署 → 管理部署 → 选正在用的部署 → ✏️ → 版本选最上面的“新版本” → 部署；出现授权窗口时点【允许】。不要点“新建部署”，那会产生新网址。</li>
+              <li>DMS 每几秒自动检查一次，更新成功会显示“✅ 完成”。一直是旧版本时，点【我已经做完了，还是旧版本？】查看最常见的原因。</li>
+            </ol>
+            <p>网址不变，不用再粘贴到 DMS，已经发布的网页也不用重新发布。脚本 v4 起会把自己的项目告诉 DMS，以后更新时 DMS 能直接打开正确的项目。</p>
+            <p><b>当前模板和旧列：</b>Excel 的列来自 Google 表格里这个模板的标签页。标签页只会加列、不会删列，所以模板删掉或改名的字段在表格里会一直留着。取回后提示下方会显示“按当前模板对照”：</p>
+            <ul><li>✓ 当前模板「名称」（绿色）：列出当前模板的字段；还没人提交过的新字段用虚线框并标“(新)”。</li><li>旧列：标签页里有、当前模板里已经没有的字段，显示为灰色加删除线。</li><li>⚠ 不是当前模板「名称」（灰色）：DMS 里已经没有这个名称的模板（可能已改名或删除），资料仍写进「名称.xlsx」。</li><li>同一个表单的资料来自几个地方时（几个 Google 表格里有同名标签页，或旧网页还在往以前的 Google 表单发送），会写明各是 Google 表格还是 Google 表单。</li><li>Excel 表头：当前模板的字段是浅黄色；旧字段是灰色斜体并带批注“不在当前模板里（旧字段）”。</li></ul>
+            <p>不想再看到某个旧列：先在 Google 表格的标签页里删掉那一列，再在 Excel 里删掉。只在 Excel 里删的话，下次取回时会被重新加回来。</p>
             <div class="callout note">
               <span class="callout-label">说明</span>
-              只追加新资料，不会覆盖您在 Excel 里自己改过的内容。设置或修改模板后，要勾选"加入在线表单"重新生成并再次发布，旧网页才会带上新表单。以后若提示"脚本是旧版"，复制新代码覆盖后在 Apps Script 中 部署 → 管理部署 → ✏️ 编辑 → 版本选"新版本" → 部署，网址不变。
+              只追加新资料，不会覆盖您在 Excel 里自己改过的内容。设置或修改模板后，要勾选"加入在线表单"重新生成并再次发布，旧网页才会带上新表单。以后若提示"脚本是旧版"，在【连接设置】里点【一步一步更新脚本】，网址不变。
             </div>
           </div>
         </div>
@@ -1681,8 +1698,8 @@
       <a class="dl-btn secondary" href="https://github.com/davidpang2004/PMS-002/releases">See all past releases</a>
     </div>
     <div class="dl-row">
-      <a class="dl-btn secondary" href="DMS_User_Manual-261222-CN.pdf">Download Manual PDF (Chinese) <span class="sub">DMS_User_Manual-261222-CN.pdf</span></a>
-      <a class="dl-btn secondary" href="DMS_User_Manual-261222-EN.pdf">Download Manual PDF (English) <span class="sub">DMS_User_Manual-261222-EN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261223-CN.pdf">Download Manual PDF (Chinese) <span class="sub">DMS_User_Manual-261223-CN.pdf</span></a>
+      <a class="dl-btn secondary" href="DMS_User_Manual-261223-EN.pdf">Download Manual PDF (English) <span class="sub">DMS_User_Manual-261223-EN.pdf</span></a>
     </div>
   </div>
 
@@ -2756,6 +2773,10 @@
               <li>When it shows "✓ Signed in with Google", you're done — skip the manual setup below.</li>
             </ol>
             <p>The first time you generate a web page with a template, DMS creates and publishes a Google Form for that template in your Google account (one per template, reused afterwards). All entries are visible at <span class="mono">forms.google.com</span> → the template's name → Responses. If Google says "Google hasn't verified this app", click Advanced → Go to DMS; if it says "Access blocked", ask the person who gave you DMS to add your Google account as a test user, or use the manual setup.</p>
+            <div class="callout note">
+              <span class="callout-label">One Google Sheet only</span>
+              Once a Google Sheet is connected (manual setup below), DMS always sends entries to that Sheet and no longer creates Google Forms, so entries are never split across places and you can edit or delete rows right in the Sheet. An automatic Google Form is used only when there is no Google Sheet.
+            </div>
             <p><b>Or: manual setup with a Google Sheet (about 5 minutes):</b></p>
             <ol class="steps">
               <li>In the Side by Side dialog choose the web page format and click <b>"Set up online bookings first (one time, ~5 minutes)"</b>.</li>
@@ -2778,12 +2799,25 @@
             </ol>
             <div class="callout note">
               <span class="callout-label">New script needed</span>
-              This needs the new sheet script (v3): copy the new code in Connection settings, paste it over the old code, then Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy. This time Google asks for access to your Google Drive; click Allow. While the script is still old, DMS warns you when pulling entries, and visitors see &quot;Submitted, but the photos could not be saved&quot;.
+              This needs sheet script v3 or later: click <b>Update the script step by step</b> in Connection settings (see "Updating the script in your Sheet" below); step 4 walks you through allowing the script to use Google Drive. While the script is still old or not yet allowed, DMS warns you when pulling entries, and visitors see &quot;Submitted, but the photos could not be saved&quot;.
             </div>
             <ul><li>Photos / PDF fields only work with the Google Sheet route: an automatic Google Form can&#x27;t take files (Google makes visitors sign in). A template with a photo field uses the default Google Sheet; if only a Google Form is available, the page hides the field.</li><li>Files already pulled are never downloaded again. If an entry&#x27;s files can&#x27;t be downloaded yet, that entry is left out of the Excel for now and tried again on the next pull.</li></ul>
+            <p><b>Updating the script in your Sheet (DMS walks you through it):</b> once connected, the top of the Connection settings window shows "Your Google Sheet": whether its script is up to date, plus an <b>Open the Google Sheet (view, edit, delete entries)</b> button. When the script needs an update, click <b>Update the script step by step</b> and follow the 6 steps in the window:</p>
+            <ol class="steps">
+              <li><b>Copy the new code</b>: it goes straight to the clipboard.</li>
+              <li>Open the right Apps Script project: if DMS knows your project, a button opens it directly; otherwise open the Sheet that holds the entries → Extensions → Apps Script. Check the deployment ID shown in the window to make sure it's the right project (not an "Untitled project").</li>
+              <li>In Code.gs select all, paste and save (Mac: ⌘A, ⌘V, ⌘S; Windows: Ctrl+A, Ctrl+V, Ctrl+S).</li>
+              <li>Let the script use Google Drive (to save visitors' photos / PDFs): in the toolbar above the code pick <span class="mono">authorizeDrive</span> in the menu right of Debug and click ▷ Run; when asked, Review permissions → your account → Advanced → Go to … (unsafe) → Allow. The Execution log shows OK when done. You only do this once.</li>
+              <li>Deploy → Manage deployments → pick the deployment in use → ✏️ → Version: the top "New version" → Deploy; click Allow if asked. Don't click "New deployment": that creates a new URL.</li>
+              <li>DMS checks every few seconds and shows "✅ Done" when it worked. If it stays old, click <b>I've done it, still old?</b> for the most common reasons.</li>
+            </ol>
+            <p>The URL stays the same: no need to paste it into DMS again or republish your pages. From script v4 on, the script tells DMS which project it is, so later updates can open the right project directly.</p>
+            <p><b>Current template and older columns:</b> the Excel columns come from the template's tab in the Google Sheet. A tab only ever gains columns, so fields you delete or rename in a template stay in the Sheet. After pulling, a "Compared with the current template" panel shows:</p>
+            <ul><li>✓ Current template "name" (green): the current fields; new fields nobody has submitted yet have a dashed border and "(new)".</li><li>Older columns: fields in the tab that are no longer in the template, gray and struck through.</li><li>⚠ Not a current template "name" (gray): DMS no longer has a template with that name (renamed or deleted); its entries still go to "name.xlsx".</li><li>When one form's entries come from several places (same-named tabs in several Sheets, or an old page still sending to an earlier Google Form), each is labelled as a Google Sheet or a Google Form.</li><li>Excel headers: current fields are light yellow; older fields are gray italic with a note "Not in the current template (older field)".</li></ul>
+            <p>To get rid of an older column, delete it in the Google Sheet tab first, then in the Excel. If you delete it only in the Excel, the next pull adds it back.</p>
             <div class="callout note">
               <span class="callout-label">Notes</span>
-              Only new entries are appended; your own edits in the workbook are kept. After setting up or changing a template, regenerate with "Add online form" ticked and publish again — older pages don't get the new form on their own. If DMS later says the script is old, paste the new code over it, then in Apps Script choose Deploy → Manage deployments → ✏️ Edit → Version: New version → Deploy; the URL stays the same.
+              Only new entries are appended; your own edits in the workbook are kept. After setting up or changing a template, regenerate with "Add online form" ticked and publish again — older pages don't get the new form on their own. If DMS later says the script is old, click <b>Update the script step by step</b> in Connection settings; the URL stays the same.
             </div>
           </div>
         </div>
@@ -3203,6 +3237,8 @@
     ['发布','网址','在线网址','publish','github pages','online link','网页','web page','website'],
     ['表单','预订','登记','form','forms','booking','bookings','registration','google 表格','google sheet','apps script'],
     ['excel','xlsx','表格','spreadsheet'],
+     ['脚本','部署','新版本','script','deploy','deployment','authorizedrive','授权'],
+     ['旧列','当前模板','older column','current template','表头','header'],
     ['合并','combine','merge'],
     ['重复','相似','样本','分组','duplicate','duplicates','similar','sample','group'],
     ['复制','剪贴板','粘贴','copy','clipboard','paste'],
